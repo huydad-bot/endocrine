@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- EA-THEME: 주간/야간 모드 (포털과 같은 설정 'ea-theme' 공유) -->
+<style>
+.ea-theme-btn{position:fixed; left:10px; top:calc(10px + env(safe-area-inset-top,0px)); z-index:2147483000; width:34px; height:34px; border-radius:50%;
+  display:grid; place-items:center; font-size:16px; line-height:1; padding:0; cursor:pointer;
+  background:rgba(255,255,255,.92); border:1px solid rgba(0,0,0,.15); box-shadow:0 2px 8px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .ea-theme-btn{background:rgba(30,40,50,.92); border-color:rgba(255,255,255,.18)}
+.ea-theme-btn:focus-visible{outline:2px solid #7FB7D6; outline-offset:2px}
+@media print{.ea-theme-btn{display:none}}
+
+a.btn.home{text-decoration:none;display:inline-flex;align-items:center;gap:4px;background:var(--accs);border-color:var(--acc);color:var(--acc);font-weight:600}
+a.btn.home:hover{background:var(--acc);color:#fff}
+@media print{a.btn.home{display:none}}
+</style>
+<script>
+(function(){
+  var D=document.documentElement, ORDER=['auto','light','dark'], ICON={auto:'🌗',light:'☀️',dark:'🌙'}, NAME={auto:'자동',light:'주간',dark:'야간'};
+  function mode(){ try{ return localStorage.getItem('ea-theme')||'auto'; }catch(e){ return 'auto'; } }
+  function apply(){ var m=mode(), t=m;
+    if(m==='auto'){ var h=new Date().getHours(); t=(h>=19||h<7)?'dark':'light'; }
+    D.setAttribute('data-theme',t); D.style.colorScheme=t; return [m,t]; }
+  apply();
+  function paint(b){ var r=apply(); b.textContent=ICON[r[0]];
+    var s='화면 모드: '+NAME[r[0]]+(r[0]==='auto'?' ('+NAME[r[1]]+', 19–7시 야간)':'')+' · 누르면 바뀜';
+    b.title=s; b.setAttribute('aria-label',s); }
+  function init(){ var b=document.createElement('button'); b.type='button'; b.className='ea-theme-btn';
+    b.addEventListener('click',function(){ var n=ORDER[(ORDER.indexOf(mode())+1)%3]; try{ localStorage.setItem('ea-theme',n); }catch(e){} paint(b); });
+    document.body.appendChild(b); paint(b);
+    setInterval(function(){ paint(b); },60000);
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden) paint(b); });
+    window.addEventListener('storage',function(e){ if(e.key==='ea-theme') paint(b); }); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<!-- /EA-THEME -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>저나트륨혈증 치료 표준 2024 (NDT)</title>
+<style>
+:root{--bg:#f5f7f9;--card:#fff;--ink:#1f2a33;--mut:#5f6f7c;--line:#dde4ea;--acc:#0d6c9c;--accs:#e3f0f7;
+  --new:#b4531a;--newbg:#fff1e6;--en:#55636f;--hl:#fff3a6;--side:#fbfcfd}
+:root[data-theme="dark"]{--bg:#12181e;--card:#1a232b;--ink:#dce4ea;--mut:#93a3b0;--line:#2b3742;--acc:#6fb6dc;--accs:#1d3341;
+  --new:#f0a46a;--newbg:#3a2a1d;--en:#9fb0bd;--hl:#5b4f12;--side:#161e25}
+*{box-sizing:border-box}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+header{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px 10px 56px}
+h1{margin:0;font-size:17px;line-height:1.3}
+h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.bar input[type=search]{flex:0 1 260px;min-width:150px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:6px 10px;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff}
+:root[data-theme="dark"] .seg button.on{color:#0f1a22}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.btn.on{background:var(--newbg);border-color:var(--new);color:var(--new)}
+.cnt{font-size:12px;color:var(--mut)}
+.wrap{display:flex;max-width:1280px;margin:0 auto}
+nav{width:270px;flex:none;position:sticky;top:105px;align-self:flex-start;max-height:calc(100vh - 110px);overflow:auto;padding:12px 8px 40px 12px;background:var(--side);border-right:1px solid var(--line)}
+nav .g{font-size:11.5px;font-weight:700;color:var(--acc);margin:12px 4px 4px;letter-spacing:.02em}
+nav a{display:flex;gap:6px;padding:4px 6px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px;line-height:1.35}
+nav a:hover{background:var(--accs)}
+nav a .no{color:var(--mut);min-width:20px;font-variant-numeric:tabular-nums}
+nav a .nb{margin-left:auto;font-size:10.5px;color:var(--new);white-space:nowrap}
+nav a.hide{display:none}
+main{flex:1;min-width:0;padding:16px 18px 80px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:14px}
+.intro p{margin:4px 0}
+.legend{display:inline-flex;gap:6px;align-items:center}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;margin-bottom:14px}
+section.sec.hide{display:none}
+.sec h2{margin:0 0 8px;font-size:16.5px;line-height:1.4;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.sec h2 .no{color:var(--acc);font-variant-numeric:tabular-nums}
+.sec h2 .ten{font-size:12.5px;font-weight:400;color:var(--en)}
+.it{position:relative;padding:5px 8px 5px 22px;border-radius:8px;margin:2px 0}
+.it.l2{margin-left:22px}.it.l3{margin-left:44px}
+.it::before{content:"";position:absolute;left:8px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.it.l2::before{background:transparent;border:1.5px solid var(--acc);width:5px;height:5px}
+.it.l3::before{border-radius:1px;background:var(--mut)}
+.it.p::before,.it.note::before,.it.h::before{display:none}
+.it.p{padding-left:8px;color:var(--mut)}
+.it.note{padding-left:8px;font-size:13.5px;color:var(--mut);font-style:italic}
+.it.h{padding-left:8px;margin-top:10px;font-weight:700;color:var(--acc);border-bottom:1px dashed var(--line);border-radius:0}
+.it.new{background:var(--newbg)}
+.it.new .ko{font-weight:600}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;color:var(--new);border:1px solid var(--new);border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:1px;font-style:normal}
+.badge.pt{border-style:dashed;font-weight:600}
+.en{color:var(--en);font-size:13.5px;margin-top:1px}
+.en b{color:var(--new)}
+body.m-ko .en{display:none}
+body.m-en .ko{display:none}
+body.m-en .en{font-size:14.5px;color:var(--ink)}
+body.only-new .it:not(.new):not(.pt):not(.h){display:none}
+body.only-new .it.h{display:none}
+.it.miss{display:none!important}
+mark{background:var(--hl);color:inherit;border-radius:2px;padding:0 1px}
+table.dig{border-collapse:collapse;width:100%;max-width:560px;font-size:14px}
+table.dig th,table.dig td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+table.dig th{background:var(--accs)}
+table.dig td.c{text-align:center;font-variant-numeric:tabular-nums}
+.foot{color:var(--mut);font-size:12.5px;text-align:center;margin-top:24px}
+#gl{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px}
+#gl.on{display:flex}
+#gl .box{background:var(--card);color:var(--ink);border-radius:12px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:14px 18px;border:1px solid var(--line)}
+#gl .box h3{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+#gl table{border-collapse:collapse;width:100%;font-size:13.5px}
+#gl td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top}
+#gl td:first-child{font-weight:700;color:var(--acc);white-space:nowrap}
+#gl td .e{color:var(--en);font-size:12.5px}
+#tocbtn{display:none}
+.abw{position:relative;flex:0 1 210px;min-width:140px;display:flex}
+.abw input[type=search]{flex:1;width:100%;border-color:var(--acc)!important}
+#abl{position:absolute;top:calc(100% + 4px);left:0;width:min(380px,92vw);max-height:60vh;overflow:auto;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:none;font-size:13.5px}
+#abl.on{display:block}
+#abl div{padding:6px 10px;border-bottom:1px solid var(--line);display:flex;gap:10px}
+#abl div:last-child{border-bottom:0}
+#abl b{color:var(--acc);min-width:78px;flex:none}
+#abl .e{display:block;color:var(--en);font-size:12px}
+#abl .none{color:var(--mut)}
+@media (max-width:860px){.bar input[type=search]{flex:1 1 140px}.abw{flex:1 1 140px}#abl{left:0;width:100%;min-width:260px}}
+@media (max-width:860px){
+  nav{position:fixed;left:0;top:0;bottom:0;max-height:none;z-index:90;width:82%;max-width:320px;transform:translateX(-105%);transition:transform .2s;padding-top:60px;box-shadow:2px 0 14px rgba(0,0,0,.25)}
+  nav.on{transform:none}
+  #tocbtn{display:inline-block}
+  main{padding:12px 10px 80px}
+  .it.l2{margin-left:12px}.it.l3{margin-left:24px}
+  header{padding-left:52px}
+  html{scroll-padding-top:150px}
+}
+@media print{header,nav,#gl{display:none!important}.wrap{display:block}section.sec{break-inside:avoid-page}}
+</style>
+<style id="gx-css">
+.gx .ea-theme-btn{position: fixed; left: 10px; top: calc(10px + env(safe-area-inset-top,0px)); z-index: 2147483000; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; line-height: 1; padding: 0px; cursor: pointer; background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(0, 0, 0, 0.15); box-shadow: rgba(0, 0, 0, 0.18) 0px 2px 8px;}
+:root[data-theme="dark"] .gx .ea-theme-btn{background: rgba(30, 40, 50, 0.92); border-color: rgba(255, 255, 255, 0.18);}
+.gx .ea-theme-btn:focus-visible{outline: rgb(127, 183, 214) solid 2px; outline-offset: 2px;}
+@media print{.gx .ea-theme-btn{display: none;}}
+.gx{--bg: #F2F5F7; --surface: #FFFFFF; --ink: #16212B; --muted: #56646F; --line: #7F8D99; --test: #DCE5EB; --test-ink: #12304A; --accent: #1F5E7E; --accent-soft: #E3EEF4; --mal: #A13D33; --mal-bg: #FBEDEA; --ben: #2C6A43; --ben-bg: #E9F3EC; --tx: #6A4C93; --tx-bg: #F1ECF8; --warn: #85600F; --warn-bg: #FBF3DF; --border: #C9D3DA; --fn: #C2410C; --fn-bg: #FFF1E6; --hdr-bg: #1F4F6B; --hdr-ink: #FFFFFF; --hdr-sub: #CFE1EC; --hdr-link: #FFE8A3; --hdr-rule: #E0B44C; box-sizing: border-box; padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gx{--bg: #0F161C; --surface: #172129; --ink: #E4EAEE; --muted: #9AA8B3; --line: #7D8C98; --test: #243645; --test-ink: #D7E6F1; --accent: #7FB7D6; --accent-soft: #1D3140; --mal: #F08B80; --mal-bg: #3A1F1C; --ben: #86C79C; --ben-bg: #1B3124; --tx: #C2A8EA; --tx-bg: #2A2238; --warn: #E3C06A; --warn-bg: #352B14; --border: #2E3E4A; --fn: #F59E62; --fn-bg: #3A2418; --hdr-bg: #1A3446; --hdr-ink: #EEF3F6; --hdr-sub: #A9C2D2; --hdr-link: #F2D27E; --hdr-rule: #B88F33;}}
+:root[data-theme="dark"] .gx{--bg: #0F161C; --surface: #172129; --ink: #E4EAEE; --muted: #9AA8B3; --line: #7D8C98; --test: #243645; --test-ink: #D7E6F1; --accent: #7FB7D6; --accent-soft: #1D3140; --mal: #F08B80; --mal-bg: #3A1F1C; --ben: #86C79C; --ben-bg: #1B3124; --tx: #C2A8EA; --tx-bg: #2A2238; --warn: #E3C06A; --warn-bg: #352B14; --border: #2E3E4A; --hdr-bg: #1A3446; --hdr-ink: #EEF3F6; --hdr-sub: #A9C2D2; --hdr-link: #F2D27E; --hdr-rule: #B88F33;}
+.gx *,.gx ::before,.gx ::after{box-sizing: inherit;}
+.gx{font-size: 16px; scroll-padding-top: env(safe-area-inset-top,0px);}
+.gx{margin: 0px; background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; line-height: 1.6; text-size-adjust: 100%;}
+.gx .top{background: var(--hdr-bg); color: var(--hdr-ink); border-top-color: ; border-top-style: ; border-top-width: ; border-right-color: ; border-right-style: ; border-right-width: ; border-left-color: ; border-left-style: ; border-left-width: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-bottom: 0px; border-radius: 10px 10px 0px 0px; margin: 0px; box-shadow: inset 0 -3px 0 var(--hdr-rule);}
+.gx .fig .chart-wrap{border-top: 0px; border-radius: 0px 0px 10px 10px;}
+.gx .chart-note{position: absolute; right: 1rem; bottom: 0.55rem; margin: 0px; padding-left: 1.1em; font-size: calc(var(--ui-font,13px) * .88); line-height: 1.55; color: var(--muted); white-space: nowrap;}
+.gx .chart-note a{color: var(--accent);}
+.gx .top .disclaimer{font-size: 0.74rem; font-style: italic; color: var(--hdr-sub); opacity: 0.85; margin: 0.15rem 0px 0px;}
+.gx .top-inner{padding: 0.8rem 1.25rem 0.9rem; text-align: center;}
+.gx .top h1{font-size: 1.25rem; margin: 0px; font-weight: 700; letter-spacing: -0.01em; color: var(--hdr-ink);}
+.gx .top .src{font-size: 0.84rem; color: var(--hdr-sub); margin: 0.2rem 0px 0px;}
+.gx .top .src a{color: var(--hdr-link); text-decoration-line: underline; text-decoration-thickness: initial; text-decoration-style: initial; text-underline-offset: 2px; text-decoration-color: var(--hdr-rule);}
+.gx .top .src a:hover{text-decoration-thickness: 2px;}
+.gx .top .src a:focus-visible{outline-color: var(--hdr-link);}
+.gx .btn{font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 0.85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.7rem; cursor: pointer;}
+.gx .btn:hover{border-color: var(--accent);}
+.gx :focus-visible{outline: 3px solid var(--accent); outline-offset: 2px;}
+.gx main{max-width: 1180px; margin: 0px auto; padding: 1rem 1.25rem 0.75rem;}
+.gx .intro{max-width: 70ch; color: var(--muted); font-size: 0.95rem; margin: 0px 0px 1rem;}
+.gx .legend{order: 2; display: flex; flex-direction: column; gap: 0.2rem; font-size: var(--ui-font,13px); color: var(--muted); flex: 0 0 auto; align-self: flex-start; padding: 0.25rem 0.25rem 0px;}
+.gx .legend span{white-space: nowrap;}
+.gx .legend span{display: inline-flex; align-items: center; gap: 0.4rem;}
+.gx .sw{width: 18px; height: 12px; border-radius: 3px; border: 1.5px solid var(--line); display: inline-block;}
+.gx .sw.test{background: var(--test);}
+.gx .sw.mal{border-color: var(--mal); background: var(--mal-bg);}
+.gx .sw.ben{border-color: var(--ben); background: var(--ben-bg);}
+.gx .sw.tx{border-color: var(--tx); background: var(--tx-bg);}
+.gx .chart-wrap{background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; padding: 0.75rem; display: flex; gap: 1rem; align-items: flex-start; position: relative;}
+.gx .chart-size{flex: 0 0 auto;}
+.gx .fig{width: fit-content; max-width: 100%; margin: 0px auto;}
+.gx .below{display: flex; flex-wrap: nowrap; align-items: center; gap: 0.4rem; margin-top: 0.6rem; overflow-x: auto; padding-bottom: 2px;}
+.gx .below button{flex-shrink: 0; white-space: nowrap;}
+.gx .sep{width: 1px; height: 1.4rem; background: var(--border); margin: 0px 0.25rem;}
+.gx .fn-toggle{font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: var(--ui-font,13px); padding: 0.4rem 0.7rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer;}
+.gx .fn-panel{margin-top: 0.6rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem 0.75rem 0.75rem;}
+.gx .fn-panel .fn-list{margin: 0px;}
+.gx .chart-size{position: relative;}
+.gx .chart{position: absolute; left: 0px; top: 0px; transform-origin: 0px 0px;}
+.gx .chart svg{position: absolute; inset: 0px; overflow: visible;}
+.gx .chart svg path{fill: none; stroke: var(--line); stroke-width: 1.4;}
+.gx .chart svg path.dot{stroke-dasharray: 3, 4;}
+.gx .chart svg marker path{fill: var(--line); stroke: none;}
+.gx .node{position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 15px; line-height: 1.2; font-weight: 500; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 4px; padding: 2px 8px; cursor: pointer; transition: box-shadow 0.15s, border-color 0.15s;}
+.gx .node sup{font-size: 13px; margin-left: 2px; color: var(--accent); font-weight: 700; vertical-align: baseline; position: relative; top: -0.5em; line-height: 0;}
+.gx .node.test{background: var(--test); color: var(--test-ink); font-weight: 600;}
+.gx .node.mal{border-color: var(--mal); background: var(--mal-bg);}
+.gx .node.ben{border-color: var(--ben); background: var(--ben-bg);}
+.gx .node.tx{border-color: var(--tx); background: var(--tx-bg);}
+.gx .node:hover{border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);}
+.gx .node.is-active{border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent);}
+.gx .fn-list{margin: 0px; padding: 0px; list-style: none; display: grid; gap: 0.4rem;}
+.gx .fn-list button{width: 100%; text-align: left; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 0.86rem; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 0.35rem 0.5rem; cursor: pointer; display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.25rem;}
+.gx .fn-list button:hover{background: var(--accent-soft); border-color: var(--border);}
+.gx .fn-list b{color: var(--accent);}
+.gx .caption{font-size: 0.82rem; color: var(--muted); margin: 0.75rem 0px 0px;}
+.gx .abbr-panel{margin-top: 0.6rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.25rem 0.9rem 0.75rem;}
+.gx .abbr-toggle{font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: var(--ui-font,13px); padding: 0.4rem 0.7rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer;}
+.gx .fn-toggle:hover,.gx .abbr-toggle:hover{border-color: var(--accent); background: var(--accent-soft);}
+.gx .abbr-search{margin: 0.6rem 0px; width: 100%; max-width: 360px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 0.9rem; padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--ink);}
+.gx .abbr dl{display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0px; font-size: 0.88rem;}
+.gx .abbr dt{font-weight: 600; color: var(--accent);}
+.gx .abbr dd{margin: 0px;}
+.gx .rec{display: grid; grid-template-columns: auto 1fr auto; gap: 0.25rem 0.6rem; align-items: start; border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.65rem; margin: 0.5rem 0px; background: var(--bg);}
+.gx .rec p{margin: 0px; font-size: 0.9rem;}
+.gx .rid{font-weight: 700; color: var(--accent); font-size: 0.85rem; white-space: nowrap; padding-top: 0.05rem;}
+.gx .lv{font-size: 0.72rem; font-weight: 600; padding: 0.1rem 0.45rem; border-radius: 999px; white-space: nowrap; cursor: help; border: 1px solid;}
+.gx .lv.l1{color: var(--ben); background: var(--ben-bg);}
+.gx .lv.l2{color: var(--accent); background: var(--accent-soft);}
+.gx .lv.l3{color: var(--warn); background: var(--warn-bg);}
+.gx .lv.l4{color: var(--muted); background: transparent;}
+.gx .small,.gx .d-body ul.small li{font-size: 0.86rem;}
+.gx .d-body ul.small{color: var(--ink);}
+@media (max-width: 520px){.gx .rec{grid-template-columns: auto 1fr;}
+.gx .rec .lv{grid-column: 2; justify-self: start;}}
+.gx .extras{display: contents;}
+.gx .extras button{font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: var(--ui-font,13px); padding: 0.4rem 0.7rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer;}
+.gx .extras button:hover{border-color: var(--accent); background: var(--accent-soft);}
+.gx .d-body .fn-list{padding-left: 0px; margin: 0px 0px 0.5rem;}
+.gx .d-body .fn-list li{margin: 0px;}
+.gx .d-body a{color: var(--accent);}
+.gx .xp{border: 1px solid var(--border); border-radius: 6px; margin: 0.4rem 0px; background: var(--bg);}
+.gx .xp summary{cursor: pointer; padding: 0.5rem 0.7rem; font-size: 0.92rem; list-style: none; display: flex; gap: 0.5rem; align-items: baseline;}
+.gx .xp summary::-webkit-details-marker{display: none;}
+.gx .xp summary::before{content: "▸"; color: var(--accent); flex: 0 0 auto; transition: transform 0.15s;}
+.gx .xp[open] summary::before{transform: rotate(90deg);}
+.gx .xp[open] summary{border-bottom: 1px solid var(--border); font-weight: 600;}
+.gx .xp > div{padding: 0.3rem 0.8rem 0.6rem; background: var(--surface); border-radius: 0px 0px 6px 6px;}
+.gx .xp h5{font-size: 0.88rem; margin: 0.6rem 0px 0.2rem;}
+@media (prefers-reduced-motion: reduce){.gx .xp summary::before{transition: none;}}
+.gx .d-body h5{font-size: 0.9rem; margin: 0.7rem 0px 0.25rem; color: var(--accent);}
+.gx .kt th,.gx .kt td:first-child{white-space: nowrap;}
+.gx .kt td:nth-child(3),.gx .kt td:nth-child(4){white-space: nowrap;}
+.gx .fnl{margin: 0.4rem 0px 0px; padding-left: 1.3rem;}
+.gx .fnl li{margin: 0.25rem 0px;}
+.gx .fnl li::marker{font-weight: 700; color: var(--fn);}
+.gx .kt sup,.gx .d-body h4 sup{color: var(--fn); font-weight: 700; background: var(--fn-bg); border-radius: 3px; padding: 0px 0.2em; margin-left: 0.1em;}
+.gx .fnl{background: var(--fn-bg); border-left: 3px solid var(--fn); border-radius: 0px 6px 6px 0px; padding: 0.5rem 0.7rem 0.5rem 1.9rem;}
+.gx .term{font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; color: var(--accent); font-weight: 700; background: var(--accent-soft); border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 2px dotted var(--accent); border-radius: 3px; padding: 0px 0.25em; cursor: pointer;}
+.gx .term::after{content: " ▸"; font-size: 0.8em;}
+.gx .term[aria-expanded="true"]::after{content: " ▾";}
+.gx .term:hover{background: var(--test);}
+.gx .pop{margin: 0.5rem 0px 0.3rem; border: 1px solid var(--accent); border-radius: 8px; background: var(--surface); padding: 0.6rem 0.8rem; box-shadow: rgba(0, 0, 0, 0.06) 0px 2px 8px;}
+.gx .pop-h{display: block; color: var(--accent); margin-bottom: 0.3rem;}
+.gx .pop ul{margin: 0.2rem 0px; padding-left: 1.1rem;}
+.gx .pop li{font-size: 0.9rem; margin: 0.3rem 0px;}
+.gx .pop-src{font-size: 0.78rem; color: var(--muted); margin: 0.4rem 0px 0px;}
+.gx .pop .tbl table{min-width: 0px;}
+.gx .pop .tbl td:first-child{width: 38%;}
+.gx .backdrop{position: fixed; inset: 0px; background: rgba(10, 20, 28, 0.35); z-index: 40; opacity: 0; pointer-events: none; transition: opacity 0.2s;}
+.gx .backdrop.open{opacity: 1; pointer-events: auto;}
+.gx .drawer{position: fixed; z-index: 50; top: 0px; right: 0px; bottom: 0px; width: min(560px, 100%); background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.22s; padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px);}
+.gx .drawer.open{transform: none;}
+.gx .d-head{display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.25rem 0.75rem; border-bottom: 1px solid var(--border);}
+.gx .d-head > div{flex: 1 1 0%;}
+.gx .d-kind{margin: 0px; font-size: 0.8rem; color: var(--accent); font-weight: 600;}
+.gx .d-head h2{margin: 0.15rem 0px 0px; font-size: 1.25rem; line-height: 1.35;}
+.gx .d-body{flex: 1 1 0%; overflow-y: auto; padding: 1rem 1.25rem 1.5rem; font-size: 0.95rem;}
+.gx .d-body h4{font-size: 0.98rem; margin: 1.25rem 0px 0.4rem; color: var(--ink);}
+.gx .d-body h4:first-child{margin-top: 0px;}
+.gx .d-body p{margin: 0.4rem 0px;}
+.gx .d-body ul{margin: 0.3rem 0px; padding-left: 1.2rem;}
+.gx .d-body li{margin: 0.2rem 0px;}
+.gx .tbl{overflow-x: auto; margin: 0.5rem 0px;}
+.gx .tbl table{border-collapse: collapse; width: 100%; font-size: 0.85rem; min-width: 440px;}
+.gx .tbl th,.gx .tbl td{border: 1px solid var(--border); padding: 0.4rem 0.5rem; vertical-align: top; text-align: left;}
+.gx .tbl th{background: var(--test); color: var(--test-ink); font-weight: 600;}
+.gx .box{border-radius: 6px; padding: 0.6rem 0.8rem; margin: 0.75rem 0px; font-size: 0.9rem;}
+.gx .box.fn{background: var(--accent-soft); border-left: 3px solid var(--accent);}
+.gx .box.tip{background: var(--ben-bg); border-left: 3px solid var(--ben);}
+.gx .box.verify{background: var(--warn-bg); border-left: 3px solid var(--warn);}
+.gx .box b{display: block; margin-bottom: 0.15rem;}
+.gx .d-next{padding: 0.75rem 1.25rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;}
+.gx .d-next:empty{display: none;}
+.gx .d-next .lbl{font-size: 0.8rem; color: var(--muted); margin-right: 0.25rem;}
+.gx .d-next button{font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; border: 1px solid var(--accent); color: var(--accent); background: transparent; cursor: pointer;}
+.gx .d-next button:hover{background: var(--accent-soft);}
+@media (max-width: 700px){.gx .drawer{top: auto; height: 86%; width: 100%; border-left: 0px; border-top: 1px solid var(--border); border-radius: 14px 14px 0px 0px; transform: translateY(100%);}
+.gx .drawer.open{transform: none;}
+.gx main{padding: 1rem 0.75rem;}
+.gx .chart-wrap{padding: 0.5rem;}}
+@media (prefers-reduced-motion: reduce){.gx .drawer,.gx .backdrop,.gx .node{transition: none;}}
+.gx .legend .lg{font: inherit; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 0.15rem 0.35rem; margin: 0px -0.35rem; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; cursor: pointer; text-align: left;}
+.gx .legend .lg:hover{background: var(--accent-soft); border-color: var(--border); color: var(--ink);}
+.gx .legend .lg.on{background: var(--accent-soft); border-color: var(--accent); color: var(--ink);}
+.gx .node{--flash: var(--accent);}
+.gx .node.test{--flash: var(--test-ink);}
+.gx .node.tx{--flash: var(--tx);}
+.gx .node.ben{--flash: var(--ben);}
+.gx .node.mal{--flash: var(--mal);}
+@keyframes nodeFlash { 
+  0%, 100% { box-shadow: transparent 0px 0px 0px 0px; transform: scale(1); }
+  50% { box-shadow: 0 0 0 5px var(--flash); transform: scale(1.04); }
+}
+.gx .chart.hl .node{transition: opacity 0.2s;}
+.gx .chart.hl .node:not(.flash){opacity: 0.3;}
+.gx .node.flash{animation: 0.8s ease-in-out 0s 3 normal none running nodeFlash; z-index: 3;}
+@media (prefers-reduced-motion: reduce){.gx .node.flash{animation: auto ease 0s 1 normal none running none; box-shadow: 0 0 0 4px var(--flash);}
+.gx .chart.hl .node{transition: none;}}
+.gx .below{display: flex; flex-wrap: nowrap; align-items: center; gap: 0.4rem; margin-top: 0.6rem; overflow-x: auto; padding-bottom: 2px;}
+.gx .below button{flex-shrink: 0; white-space: nowrap;}
+.gx .node small{font-size: 11px; font-weight: 500; color: var(--muted); margin-left: 5px; white-space: nowrap;}
+.gx .lv-ic::after{content: "▸"; font-size: 0.8em;}
+.gx .exp{margin: -0.3rem 0px 0.7rem; border-top-color: ; border-top-style: ; border-top-width: ; border-right-color: ; border-right-style: ; border-right-width: ; border-bottom-color: ; border-bottom-style: ; border-bottom-width: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-left: 3px solid var(--accent); border-radius: 0px 0px 6px 6px; background: var(--surface); padding: 0.55rem 0.8rem 0.6rem; font-size: 0.88rem; line-height: 1.7;}
+.gx .exp-h{display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; color: var(--accent); margin-bottom: 0.2rem;}
+.gx .exp-h span{font-size: 0.78rem; color: var(--muted);}
+.gx .exp p{margin: 0.45rem 0px;}
+.gx .exp h5{margin: 0.7rem 0px 0.2rem; font-size: 0.86rem; color: var(--ink);}
+.gx .exp p.exp-li{margin: 0.2rem 0px 0.2rem 0.9rem; padding-left: 1.4em; text-indent: -1.4em;}
+.gx .exp-note,.gx .exp-src{font-size: 0.78rem; color: var(--muted);}
+.gx .exp-src{border-top: 1px dashed var(--border); padding-top: 0.4rem; margin-top: 0.6rem;}
+.gx .rec.has-exp{cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s;}
+.gx .rec.has-exp:hover{border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft);}
+.gx .rec.has-exp[aria-expanded="true"]{border-color: var(--accent); border-bottom-left-radius: 0px; border-bottom-right-radius: 0px; margin-bottom: 0px; background: var(--accent-soft);}
+.gx .rec.has-exp[aria-expanded="true"] .lv-ic::after{content: "▾";}
+.gx .exp{margin: 0px 0px 0.8rem; border-top: 0px;}
+.gx .exp-h{position: sticky; top: -1rem; z-index: 2; background: var(--surface); margin: -0.55rem -0.8rem 0.3rem; padding: 0.55rem 0.8rem 0.45rem; border-bottom: 1px solid var(--border); align-items: center;}
+.gx .exp-h .exp-r{margin-left: auto;}
+.gx .exp-close{font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 0.78rem; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid var(--accent); color: var(--accent); background: var(--surface); cursor: pointer; white-space: nowrap;}
+.gx .exp-close:hover{background: var(--accent-soft);}
+.gx .exp-close-b{display: block; margin: 0.5rem 0px 0px auto;}
+@media (prefers-reduced-motion: reduce){.gx .rec.has-exp{transition: none;}}
+.gx .rec.has-exp .lv{display: inline-flex; align-items: center; gap: 0.35rem; padding-right: 0.2rem;}
+.gx .rec.has-exp .lv-ic{display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--accent); color: rgb(255, 255, 255); flex: 0 0 auto; transition: transform 0.2s, background 0.15s;}
+.gx .rec.has-exp .lv-ic::after{content: "▸"; font-size: 0.95rem; line-height: 1; margin-left: 0.1rem;}
+.gx .rec.has-exp:hover .lv-ic{background: var(--accent-ink, var(--ink)); transform: scale(1.12);}
+.gx .rec.has-exp[aria-expanded="true"] .lv-ic{transform: rotate(90deg);}
+.gx .rec.has-exp[aria-expanded="true"] .lv-ic::after{content: "▸";}
+@media (prefers-reduced-motion: reduce){.gx .rec.has-exp .lv-ic{transition: none;}}
+.gx .below{gap: 0.4rem; margin-top: 0.6rem;}
+.gx .below .sep{background: var(--border);}
+.gx .below button{--b: var(--accent); display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 500; font-size: var(--ui-font,13px); border-radius: 6px; padding: 0.3rem 0.6rem; transition: transform 0.12s, box-shadow 0.12s, background 0.12s; border: 1px solid var(--b) !important; background: color-mix(in srgb, var(--b) 12%, var(--surface)) !important; color: var(--ink) !important;}
+.gx .below button:hover{transform: translateY(-1px); box-shadow: rgba(0, 0, 0, 0.12) 0px 2px 6px; background: color-mix(in srgb, var(--b) 24%, var(--surface)) !important;}
+.gx .below button:focus-visible{outline: 2px solid var(--b); outline-offset: 2px;}
+.gx .below .bt-ic{display: inline-flex; align-items: center; justify-content: center; min-width: 1.05rem; height: 1.05rem; padding: 0px 0.15rem; border-radius: 999px; background: var(--b); color: var(--surface); font-size: 0.6rem; font-weight: 700; line-height: 1;}
+.gx .below .bt-lv,.gx .below .bt-preg,.gx .below .bt-peds,.gx .below .bt-abbr{--b: var(--ben);}
+@media (prefers-reduced-motion: reduce){.gx .below button{transition: none;}
+.gx .below button:hover{transform: none;}}
+.gx .node{flex-wrap: wrap; column-gap: 0px;}
+.gx .below button{--b: var(--ben);}
+.gx .ctabs{display: flex; gap: 0.35rem; flex-wrap: wrap; background: var(--surface); border-right-color: ; border-right-style: ; border-right-width: ; border-left-color: ; border-left-style: ; border-left-width: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-top: 0px; border-bottom: 0px; padding: 0.6rem 0.75rem 0px;}
+.gx .ctab{font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: var(--ui-font,13px); font-weight: 600; color: var(--muted); background: var(--bg); border-top-color: ; border-top-style: ; border-top-width: ; border-right-color: ; border-right-style: ; border-right-width: ; border-left-color: ; border-left-style: ; border-left-width: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-bottom: 0px; border-radius: 8px 8px 0px 0px; padding: 0.4rem 0.85rem; cursor: pointer; display: inline-flex; gap: 0.45rem; align-items: baseline;}
+.gx .ctab span{font-weight: 500; font-size: 0.8em; color: var(--muted);}
+.gx .ctab:hover{color: var(--ink); background: var(--accent-soft);}
+.gx .ctab.on{color: var(--hdr-ink); background: var(--hdr-bg); border-color: var(--hdr-bg);}
+.gx .ctab.on span{color: var(--hdr-sub);}
+.gx .fig .chart-wrap{border-top: 1px solid var(--border); border-radius: 0px 0px 10px 10px;}
+.gx .chart[hidden]{display: none;}
+.gx .chart svg path.sepl{stroke: var(--border); stroke-dasharray: 6, 5; stroke-width: 1.2;}
+.gx .chart svg text{font-family: inherit; font-size: 12.5px; fill: var(--muted);}
+.gx .chart svg text.sec{font-size: 14px; font-weight: 700; fill: var(--accent);}
+.gx .node.fac{flex-flow: column; gap: 3px; font-weight: 600;}
+.gx .node.fac small{white-space: normal; margin: 0px; font-size: 12.5px; line-height: 1.35;}
+.gx .node.test.fac small{color: var(--test-ink); opacity: 0.85;}
+.gx .legend .chart-note{position: static; white-space: normal; max-width: 11.5rem; margin: 0.9rem 0px 0px; padding-left: 1.1em;}
+.gx .lv.l1,.gx .lv.l2,.gx .lv.l3{cursor: help;}
+.gx .d-body .fn-list button{grid-template-columns: 1.2rem 1fr;}
+.gx .node small sup{font-size: 9px; top: -0.45em; margin-left: 1px; color: inherit;}
+.gx .node.fac .nt sup{font-size: 11px;}
+.gx .node sup{font-size: 0.62em; line-height: 0;}
+.gx .node .nt{display: inline;}
+.gx .below{flex-wrap: wrap; overflow-x: visible; row-gap: 0.4rem;}
+
+</style>
+<style>
+.it.blk{padding:4px 2px}
+.it.blk::before{display:none}
+.gx{background:transparent!important;min-height:0!important;margin:0!important;padding:0!important;font-size:14.5px}
+.gx .d-body{flex:none!important;overflow:visible!important;padding:0!important;max-height:none!important;height:auto!important}
+.gx img,.gx svg,.gx table{max-width:100%}
+.gx .exp-close,.gx .lv-ic{display:none!important}
+.gx p.exp-ref{margin:-4px 0 10px 14px;font-size:12.5px;color:var(--mut);font-style:italic}
+.gx .tbl,.gx .table-wrap{overflow-x:auto}
+@media print{
+  :root,:root[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#111;--mut:#444;--line:#bbb;--acc:#0d4f73;--accs:#eef3f6;--en:#333;--side:#f6f8f9;color-scheme:light}
+  body{background:#fff}
+  section.sec{break-inside:auto!important;border:0;padding:0 0 6px;margin:0 0 10px}
+  .sec h2{break-after:avoid}
+  .intro{border:0;padding:0}
+  @page{size:A4;margin:14mm 13mm}
+}
+</style>
+</head>
+<body class="m-both">
+<header>
+  <h1>저나트륨혈증 치료 표준 2024 <small>Hyponatraemia—treatment standard 2024, Spasovski G. Nephrol Dial Transplant 2024;39:1583–1592 · This tool is not officially endorsed by the ERA or the author</small></h1>
+  <div class="bar">
+    <a class="btn home" href="../index.html" title="목록으로 돌아가기">⌂ 목록</a>
+    <button class="btn" id="tocbtn" type="button">☰ 목차</button>
+    <input type="search" id="q" placeholder="본문 검색">
+    <span class="abw"><input type="search" id="ab" placeholder="약어 검색 (예: ADH)" autocomplete="off" aria-label="약어 검색"><div id="abl" role="listbox"></div></span>
+        <button class="btn" id="prt" type="button" title="인쇄 · 대상에서 “PDF로 저장” 선택">⎙ PDF 인쇄</button>
+    <span class="cnt" id="cnt"></span>
+  </div>
+</header>
+<div class="wrap">
+  <nav id="toc"></nav>
+  <main id="main"></main>
+</div>
+<script>
+const D={"groups": [[0, "초기 평가"], [9, "중증"], [18, "경도–중등도"], [34, "본문·참고"]], "secs": [{"i": 0, "ko": "저나트륨혈증", "en": "출발점", "items": [{"id": "0.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-1\"><span class=\"rid\">Box 1.1<\/span><p>저나트륨혈증 치료는 원인 진단에 근거하며, 실제 나트륨(Na) 수치, 저나트륨혈증의 중증도, 용적 분류, 긴장도 측정, 소인 및 악화 인자 확인과 함께 환자 평가의 각 단계마다 평가를 계속 반복해야 한다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><div class=\"exp\" id=\"exp-1-1\"><div class=\"exp-h\"><b>본문 · 서론·분류·평가<\/b><span class=\"exp-r\">Box 1.1, Box 2.1<\/span><button type=\"button\" class=\"exp-close\" data-rid=\"1-1\" aria-label=\"설명 닫기\">닫기 ✕<\/button><\/div><p>저나트륨혈증은 주로 무전해질 자유수의 섭취와 손실의 불균형에서, 드물게는 체내 염분 변화에서 발생한다. 가장 흔한 전해질 이상으로 혈청 나트륨 &lt;135 mmol/L로 정의하며, &lt;120 mmol/L는 중증으로 본다. 유병률은 고령의 중환자실 입원 환자에서 가장 높아(20–35%) 다수의 동반질환과 약물로 사망 위험이 증가한다. 신경외과 지주막하출혈 환자의 50%, 심부전 입원 환자의 20%에서 보고된다. 부적절한 처방 관행과 의사의 제한된 지식으로 병원 획득 저나트륨혈증의 위험을 줄이기 위한 중재가 필요하다. 기존 지침은 방법론적 엄밀성이 다양하고 권고가 항상 일치하지는 않으며, 유럽과 미국 지침은 단일 Na 값보다 정기적 추적과 sNa 측정의 변동 등 환자 개개인의 전체적 측면을 충분히 고려하지 않는 것으로 보인다.<\/p><h5>유형<\/h5><p>48시간 미만에 발생하면 급성으로, 과도한 수액 투여를 받은 수술 후 환자나 자가 유발 수분 중독에서 흔하며 증상이 심하다. 기간을 모르거나 ≥48시간이면 만성으로, 대개 무증상이거나 증상이 경미하다. 정도는 중증(sNa &lt;120), 중등도(120–129), 경도(130–134)로 나눈다. 증상은 중증(경련, 혼수, 호흡정지), 경도–중등도의 비특이 증상(두통, 기면, 피로, 어지럼, 오심, 구토, 혼동, 건망, 보행장애, 근육경련), 또는 무증상으로 나눈다. 급성, 중증, 증상성 저나트륨혈증은 치료하지 않거나 과도하게 치료(과교정)했을 때의 합병증 위험 때문에 입원하여 sNa, 소변량, 신경학적 상태를 자주 감시해야 한다.<\/p><h5>긴장도<\/h5><p>긴장도로 저장성(&lt;275 mOsm/kg), 등장성(275–290), 고장성(&gt;290) 저나트륨혈증을 구분한다. 가성 저나트륨혈증은 고혈당 및/또는 고중성지방혈증이 혈청 긴장도를 높여 세포에서 물을 끌어내 세포외 수분 공간이 확장되면서 sNa가 낮아지는 경우이다. sNa의 적절한 상승 없이 고혈당을 빠르게 교정하면 혈청 삼투압이 낮아져 특히 케톤산증의 젊은 성인에서 뇌부종이 생길 수 있다. 고중성지방혈증에 의한 가성 저나트륨혈증은 췌장염과 당뇨병케톤산증에서 볼 수 있다.<\/p><h5>용적<\/h5><p>세포외액 용적에 따라 저혈량성, 정상혈량성, 고혈량성으로 나눈다. 용적 상태 판단은 흔히 어렵지만 체액 손실의 원인, 조직 관류 악화, ADH 분비의 정상적 억제 실패를 정의하는 데 도움이 된다. 부적절하게 억제되지 않은 ADH는 저혈량 환자와 부종이 있을 수 있는 심부전·간경변 환자(고혈량성)에서 볼 수 있으며, 둘 다 유효동맥혈량 감소, Na 배설 장애, 낮은 소변 Na 농도를 보인다.<\/p><p class=\"exp-src\">Spasovski G. Nephrol Dial Transplant 2024;39:1583–1592 본문 번역. 참고문헌 번호는 생략하였다.<\/p><button type=\"button\" class=\"exp-close exp-close-b\" data-rid=\"1-1\">설명 접기 ▴<\/button><\/div><\/div><\/div>"}, {"id": "0.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec\"><span class=\"rid\">Box 2.1<\/span><p>저나트륨혈증의 적절한 진단이 치료에 필수적이다. 대개 중증 저나트륨혈증, 즉 심하고 급성으로 발생한 증상성 저나트륨혈증(sNa &lt;125)은 즉시 치료해야 한다. 그 후 추가 원인 치료와 예후를 위해 긴장도 측정과 용적 상태 평가를 고려해야 한다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<\/span><\/div><\/div><\/div>"}, {"id": "0.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>정도: 경도 130–134, 중등도 120–129, 중증 &lt;120 mmol/L.<\/p><\/div><\/div>"}]}, {"i": 1, "ko": "발생 기간", "en": "평가", "items": [{"id": "1.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>&lt;48시간은 급성(수술 후 과도한 수액, 자가 유발 수분 중독)으로 증상이 심하다. ≥48시간 또는 기간 불명은 만성으로 대개 무증상이거나 경미하다.<\/p><\/div><\/div>"}]}, {"i": 2, "ko": "혈청 긴장도", "en": "평가", "items": [{"id": "2.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>저장성(&lt;275 mOsm/kg), 등장성(275–290), 고장성(&gt;290)으로 나눈다. 이 종설은 주로 저장성(진성) 저나트륨혈증의 치료를 다룬다.<\/p><\/div><\/div>"}]}, {"i": 3, "ko": "가성·고장성 저나트륨혈증", "en": "감별", "items": [{"id": "3.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>고혈당과 고중성지방혈증이 원인이다. sNa의 적절한 상승 없이 고혈당을 빠르게 교정하면 혈청 삼투압이 낮아져 특히 케톤산증의 젊은 성인에서 뇌부종이 생길 수 있다. 고중성지방혈증성 가성 저나트륨혈증은 췌장염과 당뇨병케톤산증에서 볼 수 있다.<\/p><\/div><\/div>"}]}, {"i": 4, "ko": "증상 중증도", "en": "평가", "items": [{"id": "4.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><ul><li>중증: 경련, 혼수, 호흡정지<\/li><li>경도–중등도(비특이): 두통, 기면, 피로, 어지럼, 오심, 구토, 혼동, 건망, 보행장애, 근육경련<\/li><li>무증상<\/li><\/ul><\/div><\/div>"}, {"id": "4.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>급성·중증·증상성은 입원하여 sNa, 소변량, 신경학적 상태를 자주 감시한다.<\/p><\/div><\/div>"}]}, {"i": 5, "ko": "중증·증상성", "en": "연결", "items": [{"id": "5.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"2-2\"><span class=\"rid\">Box 2.2<\/span><p>중증 저나트륨혈증은 목표 sNa 상승에 도달할 때까지 3% 고장성 식염수(HSS) 100–150 mL 또는 2–4 mL/kg을 20–40분에 걸쳐 정맥 볼루스로 반복 투여하여 긴급히 치료한다. 대안으로 0.5–1 mL/kg/h로 지속 주입할 수 있다. 두 접근의 비교는 아직 논쟁 중이다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><div class=\"exp\" id=\"exp-2-2\"><div class=\"exp-h\"><b>본문 · 중증 저나트륨혈증과 교정 속도<\/b><span class=\"exp-r\">Box 1.2, Box 2.2<\/span><button type=\"button\" class=\"exp-close\" data-rid=\"2-2\" aria-label=\"설명 닫기\">닫기 ✕<\/button><\/div><p>급성 저나트륨혈증의 가장 흔한 치료는 3% 고장성 식염수로, 지속 감시하에 강제 나트륨이뇨로 수분 배출을 촉진하기 위해 정맥 furosemide(10–20 mg 1일 1회)를 함께 투여한다. 수술 후 SIADH 환자에서 비경구 수액이 원인이면 대량의 등장성 식염수는 세포외액을 확장하여 뇌부종을 악화시킨다. ADH가 높으면 농축된 소변으로 Na가 배설되어 sNa가 더 떨어지는 ‘탈염(desalination)’ 현상이 생긴다. 따라서 등장성 식염수나 포도당액에 NaCl 10–20 mEq 앰플을 추가하는 것은 체내 Na 고갈이 아닌 수분 과다 질환에 효과가 없어 지양해야 한다.<\/p><p>교정 속도는 기본적으로 증상의 중증도에 달려 있다. 수액 종류와 투여 속도는 Na 결핍 공식 (140 − sNa) × 총체수분(체중 kg × 0.6)으로 계산한다. 증상이 있는 급성 또는 중증 저나트륨혈증에서 sNa 교정 목표는 첫 6시간 이내 4–6 mmol/L이며, 삼투성 탈수초 증후군(ODS)을 피하기 위해 첫 24시간 동안 같은 수준으로 유지해야 한다. 이후 어떤 24시간에도 교정은 8 mmol/L를 넘어서는 안 된다. 4–6 mmol/L 상승으로 대부분의 증상이 회복되며 그 이상의 상승은 치료적 이점이 없다. ODS는 sNa가 첫 24시간 내 &gt;10 mmol/L 또는 48시간 내 &gt;18 mmol/L 상승한 환자에서 가장 흔했다.<\/p><p>급성 중증 저나트륨혈증 치료에서는 매시간 감시하며, 3% 식염수를 최소 100 mL 볼루스로 시작하여 sNa 4–6 mmol/L 상승 목표에 도달할 때까지 각 측정 후 반복할 수 있다. 목표 상승에 도달하면 감시 간격을 6–12시간으로 줄일 수 있다. 모든 예방 조치에도 2–3일 넘게 지속된 중증 저나트륨혈증 환자에서는 ODS가 생길 수 있고 수분 이뇨가 나타날 수 있다. 이 경우 경구 수분 섭취, 5% 포도당 2–4 mL/kg/h 4시간 투여 및/또는 desmopressin 1–3 μg 정맥 또는 피하 8–12시간 간격 투여로 sNa를 다시 낮추는 구조 전략이 필요하며, sNa가 약 1 mmol/L/h 낮아지지 않거나 목표 범위에 들 때까지 반복할 수 있다. 재저하 전략을 시작하면 교정 조치는 중단한다.<\/p><h5>볼루스 대 지속 주입<\/h5><p>중증 증상성 급성 저나트륨혈증(Fig. 1)에서는 3% HSS 100–150 mL 볼루스 또는 2–4 mL/kg을 20–40분에 걸쳐 투여하고 증상 지속에 따라 반복하거나, 1–4시간에 Na 5 mmol/L 상승까지 투여한다. 그러나 볼루스는 과교정 가능성이 더 크고 저교정은 과소평가될 수 있다. 대규모 후향 코호트에서 볼루스 HSS는 체중 ≤60 kg과 ≥100 kg 환자에서 과교정과 저교정이 더 잦았다. 중환자 62명 관찰연구에서 볼루스는 등장성 식염수보다 Na를 더 일관되게 교정했으나 과교정률이 유의하게 높았고, 기존 치료는 Na 상승 부족과 변동이 컸다. 볼루스 용량을 줄이거나 반복 시점을 재평가하면 과교정 위험을 줄일 수 있으나 전향 연구 검증이 필요하다.<\/p><p>중증 저나트륨혈증은 유형이나 원인과 관계없이 긴급히 치료하되, 빠른 교정도 합병증을 일으킬 수 있으므로 첫 24시간에 Na를 교정하는 동시 조치는 생략해야 한다. 심부전에는 루프이뇨제, 부신기능저하증에는 hydrocortisone, 저칼륨혈증에는 염화칼륨을 투여할 수 있다.<\/p><p>SIADH에 의한 중증 저나트륨혈증 50명을 대상으로 3% HSS를 20 mL/h 느린 지속 주입(SCI)과 100 mL 최대 2회의 빠른 간헐 볼루스(RIB)로 비교한 전향 연구(SALSA)에서, 과교정(24시간 &gt;12 또는 48시간 &gt;18 mmol/L 상승)은 차이가 없었고 두 방법 모두 효과적이고 안전했다. 그러나 RIB는 치료적 재저하가 적었고 첫 1시간 목표 도달 효능이 더 좋은 경향이었다. 따라서 빠른 간헐 투여가 증상성 저나트륨혈증의 선호 치료이다. 저칼륨혈증 환자에서는 3% HSS 500 mL에 KCl 20 mmol을 넣을 수 있는 지속 주입이 선호되며, 칼륨 보충은 세포에서 Na를 추가로 유출시켜 빠른 과교정(overshooting)과 ODS 위험이 있으므로 2시간마다 Na를 감시해야 한다. 소변량 증가(수분 이뇨)도 과교정과 관련될 수 있다.<\/p><p>&lt;120 mEq/L의 중증 만성 저나트륨혈증의 치료 여부에 대한 RCT는 없으나, 무증상이라도 ODS 예방을 위한 정기 추적과 함께 3% HSS를 15–30 mL/h로 천천히 정맥 투여하는 것이 유용할 수 있다. 증상이 있는 경도–중등도 저나트륨혈증에서는 Na 결핍을 계산한 후 3% NaCl을 천천히 주입하며 자주 감시한다.<\/p><p class=\"exp-src\">Spasovski G. Nephrol Dial Transplant 2024;39:1583–1592 본문 번역. 참고문헌 번호는 생략하였다.<\/p><button type=\"button\" class=\"exp-close exp-close-b\" data-rid=\"2-2\">설명 접기 ▴<\/button><\/div><\/div><\/div>"}]}, {"i": 6, "ko": "세포외액 용적 평가", "en": "연결", "items": [{"id": "6.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-3\"><span class=\"rid\">Box 1.3<\/span><p>만성 저나트륨혈증은 대개 증상이 덜 심하며 Na 수치에 따라 경도–중등도로 분류하고, 치료는 체액 용적에 근거한다. 저혈량성 저나트륨혈증에서는 정맥 생리식염수 또는 Na와 물의 경구 섭취로 용적을 보충한다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><div class=\"exp\" id=\"exp-1-3\"><div class=\"exp-h\"><b>본문 · 경도–중등도 및 저혈량성 저나트륨혈증<\/b><span class=\"exp-r\">Box 1.3, Box 2.3<\/span><button type=\"button\" class=\"exp-close\" data-rid=\"1-3\" aria-label=\"설명 닫기\">닫기 ✕<\/button><\/div><p>경도–중등도 만성 저나트륨혈증은 중추신경계가 삼투 변화에 서서히 적응하므로 대개 무증상이다. 따라서 용적 상태 평가와 원인 평가가 적절한 치료에 결정적이다(Fig. 2). 각 유형에 대한 다양한 약물 선택지가 있으나 실제 사용을 확고히 권고할 근거는 부족하다(Table 1). 무증상 경도–중등도에서는 덜 공격적인 치료가 필요하다: 저혈량이면 이뇨제 없이 등장성 NaCl, 정상혈량이면 하루 수분 1 L로 제한, 고혈량이면 염분과 수분 제한으로 원인을 치료하고 이뇨제를 정기적으로 사용한다.<\/p><p>경도–중등도 저혈량성 저나트륨혈증은 위장관(설사, 구토), 신장(고용량 이뇨제, 세뇨관병증, 원발성 부신기능저하증, 저알도스테론증) 또는 출혈을 통한 전해질과 자유수 손실에 대한 ADH의 보상 반응으로 볼 수 있다. 따라서 용적 보충과 함께 원인 치료가 필수적이다. 생리식염수 23–30 mL/kg/일 정맥 투여는 Na 교정에 충분하면서 과교정 면에서 안전하다. 경구 섭취가 가능한 안정 환자에서는 하루 NaCl 9 g(0.9% NaCl 1 L에 해당)을 몇 차례의 소량 수분과 식사로 나누어 섭취하는 방법이 제안되었다. 투여 경로와 관계없이 과교정을 피하고 치료를 조정하기 위해 6–8시간 후와 24시간에 Na를 감시해야 한다.<\/p><p class=\"exp-src\">Spasovski G. Nephrol Dial Transplant 2024;39:1583–1592 본문 번역. 참고문헌 번호는 생략하였다.<\/p><button type=\"button\" class=\"exp-close exp-close-b\" data-rid=\"1-3\">설명 접기 ▴<\/button><\/div><\/div><\/div>"}]}, {"i": 7, "ko": "교정 한도", "en": "안전", "items": [{"id": "7.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-2\"><span class=\"rid\">Box 1.2<\/span><p>중증 또는 심한(profound) 저나트륨혈증은 3% 고장성 식염수의 볼루스 또는 지속 주입으로 즉시 치료해야 한다. 치료 기간과 정도는 목표 혈청 나트륨(sNa) 상승과 증상 호전에 따라 정한다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "7.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 6절에 있다.<\/p><\/div><\/div>"}, {"id": "7.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"box tip\"><b>Na 결핍 공식<\/b>(140 − sNa) × 총체수분, 총체수분 = 체중(kg) × 0.6<\/div><\/div><\/div>"}]}, {"i": 8, "ko": "과교정 시 재저하", "en": "구조", "items": [{"id": "8.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>2–3일 넘게 지속된 중증 저나트륨혈증에서는 예방 조치에도 ODS와 수분 이뇨가 생길 수 있다. sNa가 약 1 mmol/L/h 낮아지지 않거나 목표 범위에 들 때까지 반복할 수 있다. 빠른 만성 교정에 의한 ODS는 desmopressin 2–4 μg을 6–8시간마다 비경구로 Na에 따라 투여한다.<\/p><\/div><\/div>"}, {"id": "8.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"2-5\"><span class=\"rid\">Box 2.5<\/span><p>경도–중등도 정상혈량성 저나트륨혈증에서는 SIADH 치료를 시작하기 전에 원인을 배제해야 한다. 주요 지침이 1차 치료로 권고하지만 FR의 효능은 의문스럽다. 반면 갈증이 나거나 식사할 때만 마시라는 상담이 효과적일 수 있다. FR에 의한 교정은 24–48시간마다 1–2 mmol/L로 매우 느리며 며칠 동안만 지속된다. 또한 FR 시작의 전제조건은 자유수 배설 능력이 있는 보존된 신기능이며, 이는 고령자에서 흔히 감소되어 있다. 무작위 연구는 없지만 루프이뇨제가 2차 선택으로 간주된다. Vaptan은 약 48시간 내 Na 정상화에 대해 현재 최선의 근거를 가진 확실히 효과적인 약물이다. 초기 용량은 7.5 mg이며 6시간에 Na가 &gt;5 mmol/L 상승하면 과교정 치료를 위해 혈액·소변 지표 감시가 필요하다. 24시간에 sNa 교정이 ≤8 mmol/L이면 15 mg으로 두 배로 늘리고 48시간 후 같은 절차를 따른다. 과교정 시 상승이 5 mmol/L까지면 desmopressin 2 μg을 피하 투여하고, 6–8 mmol/L이면 5% 포도당을 2–3 mL/kg/h로 2–3시간 추가한다. Urea의 단독 또는 vaptan 병용 효능과 안전성에 대한 근거는 없다. 초기 용량은 15 g이며 Na가 과교정되면 생략하고, 3일째 교정이 불충분하면 두 배로 늘린다. SGLT2 억제제는 25 mg/일로 효과적인 치료이며, 특히 Na와 칼륨이 풍부한 식사를 하는 환자에서 그렇다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><div class=\"exp\" id=\"exp-2-5\"><div class=\"exp-h\"><b>본문 · 정상혈량성 저나트륨혈증(SIADH)<\/b><span class=\"exp-r\">Box 1.5, Box 2.5<\/span><button type=\"button\" class=\"exp-close\" data-rid=\"2-5\" aria-label=\"설명 닫기\">닫기 ✕<\/button><\/div><p>경도–중등도 정상혈량성 저나트륨혈증은 입원과 외래 환자 모두에서 가장 흔한 유형이며 가장 흔한 원인은 SIADH이다. 따라서 SIADH 치료 시작 전에 갑상선기능저하증, 코르티솔 결핍, 특정 약물, 부종양 과정 등 다른 원인을 배제(또는 치료)해야 한다. 모든 SIADH 환자에게 맞는 ‘최선’의 치료는 없으므로 임상 평가와 위험–이득 분석으로 선택한다.<\/p><h5>수분 제한<\/h5><p>FR에서는 체내 자유수 배출이 하루 수분 섭취(정맥 또는 경구)를 넘어야 한다. 유럽과 미국 지침이 1차로 권고하지만 효능은 의문스럽다. 현재 유일한 RCT에서 FR 환자의 2/3만이 3일 후 Na &gt;130 mmol/L 목표에 도달했다. 갈증이 나거나 식사할 때만 마시라는 권고는 엄격히 지키면 만성 경도 SIADH 34명 후향 연구에서 76.5%의 sNa를 정상화했다. 그러나 교정은 24–48시간마다 1–2 mEq/L로 매우 느리고 며칠만 지속된다. FR은 신기능이 보존된 경우(소변량 &gt;1500 mL/일, 소변 삼투압 &gt;500 mOsm/kg — 원문 표기) 더 효과적일 수 있으나 고령자에서는 흔히 감소되어 있다. 영양실조, 순응도 불량, 하루 &gt;1 L의 정맥 수액이 필요한 경우, 특히 고온 기후에서는 FR을 권고하지 않는다.<\/p><h5>루프이뇨제<\/h5><p>특히 소변 삼투압 &gt;350 mOsm/kg일 때 효과적이나 근거는 부족하다. SIADH 92명의 RCT에서 furosemide, NaCl, FR 병합은 FR 단독보다 우월하지 않았고 급성신손상과 저칼륨혈증이 증가했다.<\/p><h5>Vaptan<\/h5><p>비교적 비싸지만 약 48시간 내 Na 정상화에 최선의 근거를 가진 약물이다. 미국과 유럽 지침은 결론이 다르며, 미국 지침은 SIADH 외에 수분 섭취를 제한하지 못하는 간경변이나 심부전 환자에서도 권고한다. 고혈량 또는 정상혈량에서 FR 단독보다 약간 더 효과적일 수 있으나 저혈량에서는 사용하지 않아야 한다. 과교정 시 즉시 대응할 수 있는 시설에서 숙련된 전문가가 신중히 사용해야 한다. 초기 7.5 mg, 6시간에 Na &gt;5 mmol/L 상승 시 주의 깊게 감시한다. 24시간 교정이 ≤8 mmol/L이면 용량을 두 배로 하고 48시간 후 반복한다. 저칼륨혈증, 알코올중독, 영양실조, 간질환 등 ODS 고위험 환자에서는 24시간 교정을 8 mmol/L까지, 평균 위험 환자는 10 mmol/L, 그 외는 12 mmol/L까지로 제한한다. sNa는 4–6시간마다 측정하며, 첫 12시간에 8 mmol/L에 도달하면 소변량만큼 5% 포도당을 투여하여 추가 상승을 막는다. 과교정은 ‘브레이크’ 프로토콜로 처치한다: 첫 몇 시간 내 상승이 5 mmol/L까지면 desmopressin 2 μg 피하, 6–8 mmol/L이면 5% 포도당 2–3 mL/kg/h를 2–3시간 추가한다. 의도치 않은 과교정이 생겨도 desmopressin으로 sNa를 다시 낮춰 뇌 손상을 예방할 기회가 있다.<\/p><h5>Urea<\/h5><p>단독 또는 vaptan 병용에 대한 명확한 근거는 없다. 몇몇 증례군 분석에서 과교정이 적고 ODS는 없었다. 초기 15 g, 한도를 넘어 교정되면 다음 날 생략, 3일째 교정이 불충분하면 두 배로 한다.<\/p><h5>SGLT2 억제제<\/h5><p>Empagliflozin 25 mg/일은 위약 대비 효과적이며 중앙 Na 상승은 10 mmol/L였으나 무작위 연구가 더 필요하다. 식사당 소금 1–2 g 섭취 또는 생리식염수 500 mL에 고장성(20%) NaCl을 넣어 투여할 때 더 효과적이며, 칼륨이 풍부한 음식이나 정맥 KCl도 Na 상승에 도움이 될 수 있다.<\/p><p class=\"exp-src\">Spasovski G. Nephrol Dial Transplant 2024;39:1583–1592 본문 번역. 참고문헌 번호는 생략하였다.<\/p><button type=\"button\" class=\"exp-close exp-close-b\" data-rid=\"2-5\">설명 접기 ▴<\/button><\/div><\/div><\/div>"}]}, {"i": 9, "ko": "중증 저나트륨혈증 (Na <125 mmol/L)", "en": "출발점", "items": [{"id": "9.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-2\"><span class=\"rid\">Box 1.2<\/span><p>중증 또는 심한(profound) 저나트륨혈증은 3% 고장성 식염수의 볼루스 또는 지속 주입으로 즉시 치료해야 한다. 치료 기간과 정도는 목표 혈청 나트륨(sNa) 상승과 증상 호전에 따라 정한다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "9.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 6절에 있다.<\/p><\/div><\/div>"}, {"id": "9.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec\"><span class=\"rid\">Box 2.2<\/span><p>중증 저나트륨혈증은 목표 sNa 상승에 도달할 때까지 3% 고장성 식염수(HSS) 100–150 mL 또는 2–4 mL/kg을 20–40분에 걸쳐 정맥 볼루스로 반복 투여하여 긴급히 치료한다. 대안으로 0.5–1 mL/kg/h로 지속 주입할 수 있다. 두 접근의 비교는 아직 논쟁 중이다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<\/span><\/div><\/div><\/div>"}]}, {"i": 10, "ko": "3% 고장성 식염수", "en": "치료", "items": [{"id": "10.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"2-2\"><span class=\"rid\">Box 2.2<\/span><p>중증 저나트륨혈증은 목표 sNa 상승에 도달할 때까지 3% 고장성 식염수(HSS) 100–150 mL 또는 2–4 mL/kg을 20–40분에 걸쳐 정맥 볼루스로 반복 투여하여 긴급히 치료한다. 대안으로 0.5–1 mL/kg/h로 지속 주입할 수 있다. 두 접근의 비교는 아직 논쟁 중이다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "10.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 6절에 있다.<\/p><\/div><\/div>"}, {"id": "10.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"box tip\"><b>SALSA 연구<\/b>빠른 간헐 볼루스(RIB)와 느린 지속 주입(SCI)의 과교정 차이는 없었고, RIB는 재저하 치료가 적고 첫 1시간 목표 도달이 나았다. 저칼륨혈증에서는 3% HSS 500 mL + KCl 20 mmol 지속 주입이 선호되며 2시간마다 Na 감시.<\/div><\/div><\/div>"}]}, {"i": 11, "ko": "Na 상승 <4 mmol/L", "en": "반응", "items": [{"id": "11.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>목표(4–6 mmol/L) 미달.<\/p><\/div><\/div>"}]}, {"i": 12, "ko": "Na 상승 4–6 mmol/L", "en": "반응", "items": [{"id": "12.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>4–6 mmol/L 상승으로 대부분의 증상이 회복되며, 그 이상은 치료적 이점이 없다. 목표 도달 후 감시 간격은 6–12시간으로 줄일 수 있다.<\/p><\/div><\/div>"}]}, {"i": 13, "ko": "Na 상승 >6 mmol/L", "en": "반응", "items": [{"id": "13.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>과교정 위험. 소변량 증가(수분 이뇨)도 과교정과 관련될 수 있다.<\/p><\/div><\/div>"}]}, {"i": 14, "ko": "3% HSS 볼루스 반복", "en": "치료", "items": [{"id": "14.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>각 sNa 측정 후 목표 상승에 도달할 때까지 반복한다. 볼루스는 체중 ≤60 kg, ≥100 kg에서 과교정·저교정이 더 잦았다.<\/p><\/div><\/div>"}]}, {"i": 15, "ko": "3% HSS 중단", "en": "중단", "items": [{"id": "15.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>첫 24시간 동안 같은 수준을 유지하고, 이후 어떤 24시간에도 8 mmol/L를 넘지 않게 한다.<\/p><\/div><\/div>"}]}, {"i": 16, "ko": "3% HSS 중단", "en": "중단", "items": [{"id": "16.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>Na 상승이 6 mmol/L를 넘으면 3% HSS를 중단하고 재저하 치료를 고려한다.<\/p><\/div><\/div>"}]}, {"i": 17, "ko": "데스모프레신·포도당", "en": "구조", "items": [{"id": "17.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>Fig. 1: desmopressin 1 μg SC 또는 IV 8시간마다, 포도당액 4 mL/kg로 Na 1 mmol/L 감소.<\/p><\/div><\/div>"}, {"id": "17.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"box verify\"><b>수치 차이<\/b>본문의 재저하 전략은 desmopressin 1–3 μg 8–12시간마다, 5% 포도당 2–4 mL/kg/h 4시간이다. vaptan 과교정의 브레이크 프로토콜은 desmopressin 2 μg, 5% 포도당 2–3 mL/kg/h 2–3시간이다.<\/div><\/div><\/div>"}]}, {"i": 18, "ko": "경도–중등도 저나트륨혈증", "en": "출발점", "items": [{"id": "18.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>중추신경계가 서서히 적응하므로 대개 무증상이며, 용적 상태와 원인 평가가 치료의 핵심이다. 증상이 있으면 Na 결핍 계산 후 3% NaCl을 천천히 주입하며 자주 감시한다.<\/p><\/div><\/div>"}]}, {"i": 19, "ko": "저혈량", "en": "용적", "items": [{"id": "19.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-3\"><span class=\"rid\">Box 1.3<\/span><p>만성 저나트륨혈증은 대개 증상이 덜 심하며 Na 수치에 따라 경도–중등도로 분류하고, 치료는 체액 용적에 근거한다. 저혈량성 저나트륨혈증에서는 정맥 생리식염수 또는 Na와 물의 경구 섭취로 용적을 보충한다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "19.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 7절에 있다.<\/p><\/div><\/div>"}, {"id": "19.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec\"><span class=\"rid\">Box 2.3<\/span><p>경도–중등도 저혈량성 저나트륨혈증은 정맥 생리식염수(NaCl 0.9%) 23–30 mL/kg/일, 또는 가능하면 식사와 수분과 함께 Na 9 g(NaCl 0.9% 1 L에 해당)의 경구 섭취로 적절히 용적을 보충해야 한다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<\/span><\/div><\/div><\/div>"}]}, {"i": 20, "ko": "정상혈량", "en": "용적", "items": [{"id": "20.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-5\"><span class=\"rid\">Box 1.5<\/span><p>경도–중등도 정상혈량성 저나트륨혈증의 가장 흔한 원인은 SIADH이다. 치료는 먼저 원인 치료여야 하며 SIADH로 진단되면 달라진다. 유럽과 미국 지침에 따르면 효능이 높지는 않지만 FR이 1차 선택이며, ‘갈증이 나거나 식사할 때만 마시라’는 조언이 유용할 수 있다. FR 시작 전 자유수 배설 능력이 있는 보존된 신기능을 고려해야 한다. 근거는 부족하지만 루프이뇨제가 2차 치료이다. Vaptan은 근거 기반 선택 약물로 간주된다. Urea 보충은 효능과 안전성에 대한 근거가 없다. SGLT2 억제제는 위약 대비 효과적인 치료로 고려될 수 있다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "20.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 9절에 있다.<\/p><\/div><\/div>"}, {"id": "20.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec\"><span class=\"rid\">Box 2.5<\/span><p>경도–중등도 정상혈량성 저나트륨혈증에서는 SIADH 치료를 시작하기 전에 원인을 배제해야 한다. 주요 지침이 1차 치료로 권고하지만 FR의 효능은 의문스럽다. 반면 갈증이 나거나 식사할 때만 마시라는 상담이 효과적일 수 있다. FR에 의한 교정은 24–48시간마다 1–2 mmol/L로 매우 느리며 며칠 동안만 지속된다. 또한 FR 시작의 전제조건은 자유수 배설 능력이 있는 보존된 신기능이며, 이는 고령자에서 흔히 감소되어 있다. 무작위 연구는 없지만 루프이뇨제가 2차 선택으로 간주된다. Vaptan은 약 48시간 내 Na 정상화에 대해 현재 최선의 근거를 가진 확실히 효과적인 약물이다. 초기 용량은 7.5 mg이며 6시간에 Na가 &gt;5 mmol/L 상승하면 과교정 치료를 위해 혈액·소변 지표 감시가 필요하다. 24시간에 sNa 교정이 ≤8 mmol/L이면 15 mg으로 두 배로 늘리고 48시간 후 같은 절차를 따른다. 과교정 시 상승이 5 mmol/L까지면 desmopressin 2 μg을 피하 투여하고, 6–8 mmol/L이면 5% 포도당을 2–3 mL/kg/h로 2–3시간 추가한다. Urea의 단독 또는 vaptan 병용 효능과 안전성에 대한 근거는 없다. 초기 용량은 15 g이며 Na가 과교정되면 생략하고, 3일째 교정이 불충분하면 두 배로 늘린다. SGLT2 억제제는 25 mg/일로 효과적인 치료이며, 특히 Na와 칼륨이 풍부한 식사를 하는 환자에서 그렇다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<\/span><\/div><\/div><\/div>"}]}, {"i": 21, "ko": "고혈량", "en": "용적", "items": [{"id": "21.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-4\"><span class=\"rid\">Box 1.4<\/span><p>심부전·간질환 비대상과 신증후군에 의한 고혈량성 저나트륨혈증은 세포외액은 증가했으나 혈관내 용적이 감소하여 부적절한 항이뇨호르몬(ADH) 분비를 자극한다. 따라서 진행된 간질환이나 심질환을 제외하면 수분 제한(FR)이 1차 치료이다. 2차 선택은 루프이뇨제이다. 여기서 V2 수용체 길항제 tolvaptan은 확립된 선택 약물이며 루프이뇨제와 동시에 쓰지 않으면 과교정 위험이 거의 없다. 진행된 간질환에서는 알부민 사용이 정당화된다. 고혈량성 저나트륨혈증을 동반한 심부전 환자는 경구 urea로 성공적으로 치료할 수 있다. 최후의 치료는 SGLT2 억제제이다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><div class=\"exp\" id=\"exp-1-4\"><div class=\"exp-h\"><b>본문 · 고혈량성 저나트륨혈증<\/b><span class=\"exp-r\">Box 1.4, Box 2.4<\/span><button type=\"button\" class=\"exp-close\" data-rid=\"1-4\" aria-label=\"설명 닫기\">닫기 ✕<\/button><\/div><p>경도–중등도 고혈량성 저나트륨혈증은 만성 심부전, 간부전, 신증후군에서 생길 수 있으며, 세 질환 모두 세포외액 확장과 낮은 혈관내 순환 용적이 공통 특징이다. 다른 원인의 감별진단과 혈액량의 지속적 평가가 적절한 치료에 결정적이다. 심부전과 간부전에서는 갈증이 날 때만 마시도록 하고 소변량을 감시하는 FR이 1차 치료여야 한다.<\/p><p>루프이뇨제는 전해질 유출에 대한 세관 투과성을 제한하고 수질 삼투압을 낮추어 ADH 자극을 줄이며, 고혈량성과 정상혈량성 저나트륨혈증 치료에 가장 효과적이다. Furosemide는 8–12시간마다 20–40 mg이며, 하루 소금 3–5 g 섭취와 소변 삼투압 &gt;350 mOsm/kg일 때 특히 효과적이다.<\/p><p>EVEREST 연구에서 tolvaptan은 심부전에 의한 고혈량성 저나트륨혈증에서 7일간 Na를 5–6 mmol/L 높인 안전하고 효과적인 약물이었다. 초기 용량 15 mg은 과교정 위험 없이 sNa를 서서히 지속적으로 높이므로, 루프이뇨제를 동시에 쓰지 않으면 Na 감시가 필요 없다. 간수치 상승 부작용이 있을 수 있어 간이식 직전 준비 외에는 간부전에서 사용하지 않아야 한다.<\/p><p>알부민은 저알부민혈증과 낮은 순환 용적을 동반한 진행된 간질환에서 교질삼투압과 세포외 용적을 높여 ADH 자극을 줄이기 위한 경우가 아니면 정당화되지 않으며, 정상 하한에 가깝게 유지해야 한다. 확고한 근거는 없지만 urea 15–60 g/일은 근위세관에 대한 삼투 효과로 주로 심부전 환자에서 소변량을 늘리는 것으로 보이며, 관련 이환과 사망 예방에 매우 효과적이고 안전한 치료로 보인다. SGLT2 억제제에 의한 삼투 이뇨는 심부전 환자에서 최후의 선택지로 도움이 될 수 있으나 근거 기반 권고는 아니다.<\/p><p class=\"exp-src\">Spasovski G. Nephrol Dial Transplant 2024;39:1583–1592 본문 번역. 참고문헌 번호는 생략하였다.<\/p><button type=\"button\" class=\"exp-close exp-close-b\" data-rid=\"1-4\">설명 접기 ▴<\/button><\/div><\/div><\/div>"}, {"id": "21.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec\"><span class=\"rid\">Box 2.4<\/span><p>고혈량성 저나트륨혈증에서는 이뇨제(주로 thiazide) 과량이나 위장관 출혈이 원인이어서 수액 보충을 고려해야 하는 경우가 아니라면 FR이 1차 치료이다. 수분 섭취와 소변량을 주의 깊게 감시해야 한다. 2차 선택은 ADH 매개 수분 재흡수를 약화시키는 루프이뇨제로 20–40 mg을 8–12시간마다 투여하며, 작용을 높이는 권장 소금 섭취는 하루 NaCl 3–5 g이다. Tolvaptan은 고혈량성 저나트륨혈증, 특히 심부전 환자에서 선택 치료이다. 초기 용량은 15 mg으로 sNa가 서서히 상승하며, 루프이뇨제와 동시에 쓰지 않으면 과교정 위험과 Na 감시 필요가 없다. 불응성 저나트륨혈증에서 tolvaptan 사용은 승인되어 있다. 진행된 간질환에서 알부민은 교질삼투압과 혈관내 용적을 높여 ADH 자극을 줄이는 보조 치료로 정당화된다. Urea는 아마도 근위세관에 대한 삼투 효과를 통해 자유수 배설을 도우므로 심부전 환자에서 15–60 g/일로 적절하다. SGLT2 억제제는 확고한 근거는 아직 없지만 만성 심부전 환자에서 최후의 치료 선택지로 도움이 될 수 있다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<\/span><\/div><\/div><\/div>"}]}, {"i": 22, "ko": "uNa >30: 신성 원인", "en": "원인", "items": [{"id": "22.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>고용량 이뇨제, 세뇨관병증, 원발성 부신기능저하증, 저알도스테론증.<\/p><\/div><\/div>"}]}, {"i": 23, "ko": "uNa <30: 비신성 원인", "en": "원인", "items": [{"id": "23.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>설사, 구토 등 위장관 손실, 출혈.<\/p><\/div><\/div>"}]}, {"i": 24, "ko": "SIADH", "en": "진단", "items": [{"id": "24.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>갑상선기능저하증, 코르티솔 결핍, 특정 약물, 부종양 과정 등 다른 원인을 배제(또는 치료)한 후 SIADH 치료를 시작한다.<\/p><\/div><\/div>"}, {"id": "24.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-5\"><span class=\"rid\">Box 1.5<\/span><p>경도–중등도 정상혈량성 저나트륨혈증의 가장 흔한 원인은 SIADH이다. 치료는 먼저 원인 치료여야 하며 SIADH로 진단되면 달라진다. 유럽과 미국 지침에 따르면 효능이 높지는 않지만 FR이 1차 선택이며, ‘갈증이 나거나 식사할 때만 마시라’는 조언이 유용할 수 있다. FR 시작 전 자유수 배설 능력이 있는 보존된 신기능을 고려해야 한다. 근거는 부족하지만 루프이뇨제가 2차 치료이다. Vaptan은 근거 기반 선택 약물로 간주된다. Urea 보충은 효능과 안전성에 대한 근거가 없다. SGLT2 억제제는 위약 대비 효과적인 치료로 고려될 수 있다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "24.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 9절에 있다.<\/p><\/div><\/div>"}]}, {"i": 25, "ko": "uNa >30: 신성(신증후군) 또는 이뇨제", "en": "원인", "items": [{"id": "25.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>신증후군 같은 신성 원인 또는 이뇨제 사용에 의한 비신성 원인이다. 세포외액 확장과 낮은 혈관내 순환 용적이 공통 특징이다.<\/p><\/div><\/div>"}]}, {"i": 26, "ko": "uNa <30: 심부전·간질환", "en": "원인", "items": [{"id": "26.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>심부전과 간부전에서는 갈증이 날 때만 마시도록 하고 소변량을 감시하는 FR이 1차 치료이다.<\/p><\/div><\/div>"}, {"id": "26.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-4\"><span class=\"rid\">Box 1.4<\/span><p>심부전·간질환 비대상과 신증후군에 의한 고혈량성 저나트륨혈증은 세포외액은 증가했으나 혈관내 용적이 감소하여 부적절한 항이뇨호르몬(ADH) 분비를 자극한다. 따라서 진행된 간질환이나 심질환을 제외하면 수분 제한(FR)이 1차 치료이다. 2차 선택은 루프이뇨제이다. 여기서 V2 수용체 길항제 tolvaptan은 확립된 선택 약물이며 루프이뇨제와 동시에 쓰지 않으면 과교정 위험이 거의 없다. 진행된 간질환에서는 알부민 사용이 정당화된다. 고혈량성 저나트륨혈증을 동반한 심부전 환자는 경구 urea로 성공적으로 치료할 수 있다. 최후의 치료는 SGLT2 억제제이다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "26.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 22절에 있다.<\/p><\/div><\/div>"}]}, {"i": 27, "ko": "이뇨제 중단, fludrocortisone 고려", "en": "조치", "items": [{"id": "27.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"box verify\"><b>단위 확인<\/b>원 그림(Fig. 2)에는 fludrocortisone “0.05–0.2 mcg/day”로 표기되어 있으나, 통상 용량은 0.05–0.2 mg/일이므로 단위 오기로 보인다.<\/div><\/div><\/div>"}]}, {"i": 28, "ko": "이뇨제 중단, 항구토제, 원인 치료", "en": "조치", "items": [{"id": "28.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>위장관 손실이나 출혈 등 원인 치료와 함께 용적을 보충한다.<\/p><\/div><\/div>"}, {"id": "28.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"2-3\"><span class=\"rid\">Box 2.3<\/span><p>경도–중등도 저혈량성 저나트륨혈증은 정맥 생리식염수(NaCl 0.9%) 23–30 mL/kg/일, 또는 가능하면 식사와 수분과 함께 Na 9 g(NaCl 0.9% 1 L에 해당)의 경구 섭취로 적절히 용적을 보충해야 한다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "28.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 7절에 있다.<\/p><\/div><\/div>"}]}, {"i": 29, "ko": "수분 제한", "en": "치료", "items": [{"id": "29.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"2-5\"><span class=\"rid\">Box 2.5<\/span><p>경도–중등도 정상혈량성 저나트륨혈증에서는 SIADH 치료를 시작하기 전에 원인을 배제해야 한다. 주요 지침이 1차 치료로 권고하지만 FR의 효능은 의문스럽다. 반면 갈증이 나거나 식사할 때만 마시라는 상담이 효과적일 수 있다. FR에 의한 교정은 24–48시간마다 1–2 mmol/L로 매우 느리며 며칠 동안만 지속된다. 또한 FR 시작의 전제조건은 자유수 배설 능력이 있는 보존된 신기능이며, 이는 고령자에서 흔히 감소되어 있다. 무작위 연구는 없지만 루프이뇨제가 2차 선택으로 간주된다. Vaptan은 약 48시간 내 Na 정상화에 대해 현재 최선의 근거를 가진 확실히 효과적인 약물이다. 초기 용량은 7.5 mg이며 6시간에 Na가 &gt;5 mmol/L 상승하면 과교정 치료를 위해 혈액·소변 지표 감시가 필요하다. 24시간에 sNa 교정이 ≤8 mmol/L이면 15 mg으로 두 배로 늘리고 48시간 후 같은 절차를 따른다. 과교정 시 상승이 5 mmol/L까지면 desmopressin 2 μg을 피하 투여하고, 6–8 mmol/L이면 5% 포도당을 2–3 mL/kg/h로 2–3시간 추가한다. Urea의 단독 또는 vaptan 병용 효능과 안전성에 대한 근거는 없다. 초기 용량은 15 g이며 Na가 과교정되면 생략하고, 3일째 교정이 불충분하면 두 배로 늘린다. SGLT2 억제제는 25 mg/일로 효과적인 치료이며, 특히 Na와 칼륨이 풍부한 식사를 하는 환자에서 그렇다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "29.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 9절에 있다.<\/p><\/div><\/div>"}, {"id": "29.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><ul><li>RCT: FR 환자의 2/3만 3일 후 Na &gt;130 mmol/L 도달<\/li><li>교정 속도 24–48시간마다 1–2 mmol/L<\/li><li>영양실조, 순응도 불량, 하루 &gt;1 L 정맥 수액 필요, 고온 기후에서는 권고하지 않음<\/li><\/ul><\/div><\/div>"}]}, {"i": 30, "ko": "수분 제한 ± 루프이뇨제·tolvaptan", "en": "치료", "items": [{"id": "30.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"2-4\"><span class=\"rid\">Box 2.4<\/span><p>고혈량성 저나트륨혈증에서는 이뇨제(주로 thiazide) 과량이나 위장관 출혈이 원인이어서 수액 보충을 고려해야 하는 경우가 아니라면 FR이 1차 치료이다. 수분 섭취와 소변량을 주의 깊게 감시해야 한다. 2차 선택은 ADH 매개 수분 재흡수를 약화시키는 루프이뇨제로 20–40 mg을 8–12시간마다 투여하며, 작용을 높이는 권장 소금 섭취는 하루 NaCl 3–5 g이다. Tolvaptan은 고혈량성 저나트륨혈증, 특히 심부전 환자에서 선택 치료이다. 초기 용량은 15 mg으로 sNa가 서서히 상승하며, 루프이뇨제와 동시에 쓰지 않으면 과교정 위험과 Na 감시 필요가 없다. 불응성 저나트륨혈증에서 tolvaptan 사용은 승인되어 있다. 진행된 간질환에서 알부민은 교질삼투압과 혈관내 용적을 높여 ADH 자극을 줄이는 보조 치료로 정당화된다. Urea는 아마도 근위세관에 대한 삼투 효과를 통해 자유수 배설을 도우므로 심부전 환자에서 15–60 g/일로 적절하다. SGLT2 억제제는 확고한 근거는 아직 없지만 만성 심부전 환자에서 최후의 치료 선택지로 도움이 될 수 있다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "30.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 22절에 있다.<\/p><\/div><\/div>"}]}, {"i": 31, "ko": "수분 제한 + 단계적 약물", "en": "치료", "items": [{"id": "31.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"2-4\"><span class=\"rid\">Box 2.4<\/span><p>고혈량성 저나트륨혈증에서는 이뇨제(주로 thiazide) 과량이나 위장관 출혈이 원인이어서 수액 보충을 고려해야 하는 경우가 아니라면 FR이 1차 치료이다. 수분 섭취와 소변량을 주의 깊게 감시해야 한다. 2차 선택은 ADH 매개 수분 재흡수를 약화시키는 루프이뇨제로 20–40 mg을 8–12시간마다 투여하며, 작용을 높이는 권장 소금 섭취는 하루 NaCl 3–5 g이다. Tolvaptan은 고혈량성 저나트륨혈증, 특히 심부전 환자에서 선택 치료이다. 초기 용량은 15 mg으로 sNa가 서서히 상승하며, 루프이뇨제와 동시에 쓰지 않으면 과교정 위험과 Na 감시 필요가 없다. 불응성 저나트륨혈증에서 tolvaptan 사용은 승인되어 있다. 진행된 간질환에서 알부민은 교질삼투압과 혈관내 용적을 높여 ADH 자극을 줄이는 보조 치료로 정당화된다. Urea는 아마도 근위세관에 대한 삼투 효과를 통해 자유수 배설을 도우므로 심부전 환자에서 15–60 g/일로 적절하다. SGLT2 억제제는 확고한 근거는 아직 없지만 만성 심부전 환자에서 최후의 치료 선택지로 도움이 될 수 있다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "31.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 22절에 있다.<\/p><\/div><\/div>"}, {"id": "31.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>Tolvaptan은 간수치 상승 위험이 있어 간이식 직전 준비 외에는 간부전에서 사용하지 않는다. 알부민은 저알부민혈증을 동반한 진행된 간질환에 한정한다.<\/p><\/div><\/div>"}]}, {"i": 32, "ko": "용량 보충", "en": "치료", "items": [{"id": "32.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"2-3\"><span class=\"rid\">Box 2.3<\/span><p>경도–중등도 저혈량성 저나트륨혈증은 정맥 생리식염수(NaCl 0.9%) 23–30 mL/kg/일, 또는 가능하면 식사와 수분과 함께 Na 9 g(NaCl 0.9% 1 L에 해당)의 경구 섭취로 적절히 용적을 보충해야 한다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "32.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 7절에 있다.<\/p><\/div><\/div>"}, {"id": "32.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>투여 경로와 관계없이 6–8시간 후와 24시간에 Na를 감시한다.<\/p><\/div><\/div>"}]}, {"i": 33, "ko": "2차 약물", "en": "치료", "items": [{"id": "33.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"2-5\"><span class=\"rid\">Box 2.5<\/span><p>경도–중등도 정상혈량성 저나트륨혈증에서는 SIADH 치료를 시작하기 전에 원인을 배제해야 한다. 주요 지침이 1차 치료로 권고하지만 FR의 효능은 의문스럽다. 반면 갈증이 나거나 식사할 때만 마시라는 상담이 효과적일 수 있다. FR에 의한 교정은 24–48시간마다 1–2 mmol/L로 매우 느리며 며칠 동안만 지속된다. 또한 FR 시작의 전제조건은 자유수 배설 능력이 있는 보존된 신기능이며, 이는 고령자에서 흔히 감소되어 있다. 무작위 연구는 없지만 루프이뇨제가 2차 선택으로 간주된다. Vaptan은 약 48시간 내 Na 정상화에 대해 현재 최선의 근거를 가진 확실히 효과적인 약물이다. 초기 용량은 7.5 mg이며 6시간에 Na가 &gt;5 mmol/L 상승하면 과교정 치료를 위해 혈액·소변 지표 감시가 필요하다. 24시간에 sNa 교정이 ≤8 mmol/L이면 15 mg으로 두 배로 늘리고 48시간 후 같은 절차를 따른다. 과교정 시 상승이 5 mmol/L까지면 desmopressin 2 μg을 피하 투여하고, 6–8 mmol/L이면 5% 포도당을 2–3 mL/kg/h로 2–3시간 추가한다. Urea의 단독 또는 vaptan 병용 효능과 안전성에 대한 근거는 없다. 초기 용량은 15 g이며 Na가 과교정되면 생략하고, 3일째 교정이 불충분하면 두 배로 늘린다. SGLT2 억제제는 25 mg/일로 효과적인 치료이며, 특히 Na와 칼륨이 풍부한 식사를 하는 환자에서 그렇다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "33.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 9절에 있다.<\/p><\/div><\/div>"}, {"id": "33.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"tbl\"><table><thead><tr><th>항목<\/th><th>등장성 식염수<\/th><th>3% HSS<\/th><th>루프이뇨제<\/th><th>Vaptan<\/th><th>Urea<\/th><th>SGLT2 억제제<\/th><\/tr><\/thead><tbody>\n<tr><td>적응<\/td><td>저혈량성<\/td><td>중증<\/td><td>SIADH, 고혈량성(CHF)<\/td><td>SIADH, 고혈량성(CHF)<sup>*<\/sup><\/td><td>SIADH<\/td><td>SIADH<\/td><\/tr>\n<tr><td>하루 용량<\/td><td>23–30 mL/kg<\/td><td>볼루스 2–4 mL/kg 또는 지속 0.5–1 mL/kg/h<\/td><td>furosemide 20–40 mg/12h, torasemide 2.5–10 mg/24h<\/td><td>tolvaptan 7.5–60 mg<\/td><td>15–60 g<\/td><td>10–25 mg<\/td><\/tr>\n<tr><td>eGFR<\/td><td>제한 없음<\/td><td>제한 없음<\/td><td>&gt;15 mL/min<\/td><td>&gt;30 mL/min<\/td><td>&gt;60 mL/min<\/td><td><\/td><\/tr>\n<tr><td>반응 불량<\/td><td>수분 중독<\/td><td><\/td><td>uOsm &lt;350<\/td><td><\/td><td><\/td><td><\/td><\/tr>\n<tr><td>예상 Na 상승<\/td><td>첫 2일 2–4 mmol/L<\/td><td><\/td><td><\/td><td>24시간 4–6 mmol/L<\/td><td>4–6 mmol/L (2–7일)<\/td><td><\/td><\/tr>\n<tr><td>주의·금기<\/td><td>고혈량<\/td><td>고혈량<\/td><td>저혈량<\/td><td>임신, CYP3A4<\/td><td>CKD, 간질환, 탈수<\/td><td>저혈량<\/td><\/tr><\/tbody><\/table><\/div><\/div><\/div>"}, {"id": "33.3", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"small\" style=\"color:var(--muted)\">Table 1. 원표는 열 정렬이 깨져 있어 일부 칸의 귀속이 불확실하다(빈칸은 원문에 값이 없거나 귀속을 확정할 수 없는 경우). * 원표에는 vaptan 적응이 “hypovolaemic hyponatraemia (CHF patients)”로 표기되어 있으나, 본문은 vaptan을 저혈량에서 사용하지 말라고 하므로 고혈량성의 오기로 보았다.<\/p><\/div><\/div>"}]}, {"i": 34, "ko": "이 종설과 도구에 대하여", "en": "참고", "items": [{"id": "34.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec\"><span class=\"lv l2\">Box 1 요점<\/span><p>Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다<\/p><\/div><\/div><\/div>"}, {"id": "34.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec\"><span class=\"lv l1\">Box 2 전략<\/span><p>Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음<\/p><\/div><\/div><\/div>"}, {"id": "34.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"box verify\"><b>구성<\/b>이 논문은 등급화된 권고가 없는 종설(Treatment standard)이므로 Box 1의 5개 요점과 Box 2의 5개 전략을 권고 상자로 수록하였다. Fig. 1과 Fig. 2는 원 그림을 재현했고, ‘초기 평가’ 탭은 본문의 분류·교정 한도를 바탕으로 본 도구에서 구성하였다.<\/div><\/div><\/div>"}]}, {"i": 35, "ko": "저나트륨혈증의 약물 선택지", "en": "Table 1", "items": [{"id": "35.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"tbl\"><table><thead><tr><th>항목<\/th><th>등장성 식염수<\/th><th>3% HSS<\/th><th>루프이뇨제<\/th><th>Vaptan<\/th><th>Urea<\/th><th>SGLT2 억제제<\/th><\/tr><\/thead><tbody>\n<tr><td>적응<\/td><td>저혈량성<\/td><td>중증<\/td><td>SIADH, 고혈량성(CHF)<\/td><td>SIADH, 고혈량성(CHF)<sup>*<\/sup><\/td><td>SIADH<\/td><td>SIADH<\/td><\/tr>\n<tr><td>하루 용량<\/td><td>23–30 mL/kg<\/td><td>볼루스 2–4 mL/kg 또는 지속 0.5–1 mL/kg/h<\/td><td>furosemide 20–40 mg/12h, torasemide 2.5–10 mg/24h<\/td><td>tolvaptan 7.5–60 mg<\/td><td>15–60 g<\/td><td>10–25 mg<\/td><\/tr>\n<tr><td>eGFR<\/td><td>제한 없음<\/td><td>제한 없음<\/td><td>&gt;15 mL/min<\/td><td>&gt;30 mL/min<\/td><td>&gt;60 mL/min<\/td><td><\/td><\/tr>\n<tr><td>반응 불량<\/td><td>수분 중독<\/td><td><\/td><td>uOsm &lt;350<\/td><td><\/td><td><\/td><td><\/td><\/tr>\n<tr><td>예상 Na 상승<\/td><td>첫 2일 2–4 mmol/L<\/td><td><\/td><td><\/td><td>24시간 4–6 mmol/L<\/td><td>4–6 mmol/L (2–7일)<\/td><td><\/td><\/tr>\n<tr><td>주의·금기<\/td><td>고혈량<\/td><td>고혈량<\/td><td>저혈량<\/td><td>임신, CYP3A4<\/td><td>CKD, 간질환, 탈수<\/td><td>저혈량<\/td><\/tr><\/tbody><\/table><\/div><\/div><\/div>"}, {"id": "35.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"small\" style=\"color:var(--muted)\">Table 1. 원표는 열 정렬이 깨져 있어 일부 칸의 귀속이 불확실하다(빈칸은 원문에 값이 없거나 귀속을 확정할 수 없는 경우). * 원표에는 vaptan 적응이 “hypovolaemic hyponatraemia (CHF patients)”로 표기되어 있으나, 본문은 vaptan을 저혈량에서 사용하지 말라고 하므로 고혈량성의 오기로 보았다.<\/p><\/div><\/div>"}]}, {"i": 36, "ko": "요점과 치료 개별화 전략", "en": "Box 1–2", "items": [{"id": "36.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><h4>Box 1. In a nutshell<\/h4><\/div><\/div>"}, {"id": "36.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-1\"><span class=\"rid\">Box 1.1<\/span><p>저나트륨혈증 치료는 원인 진단에 근거하며, 실제 나트륨(Na) 수치, 저나트륨혈증의 중증도, 용적 분류, 긴장도 측정, 소인 및 악화 인자 확인과 함께 환자 평가의 각 단계마다 평가를 계속 반복해야 한다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "36.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 1절에 있다.<\/p><\/div><\/div>"}, {"id": "36.3", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-2\"><span class=\"rid\">Box 1.2<\/span><p>중증 또는 심한(profound) 저나트륨혈증은 3% 고장성 식염수의 볼루스 또는 지속 주입으로 즉시 치료해야 한다. 치료 기간과 정도는 목표 혈청 나트륨(sNa) 상승과 증상 호전에 따라 정한다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "36.4", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 6절에 있다.<\/p><\/div><\/div>"}, {"id": "36.5", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-3\"><span class=\"rid\">Box 1.3<\/span><p>만성 저나트륨혈증은 대개 증상이 덜 심하며 Na 수치에 따라 경도–중등도로 분류하고, 치료는 체액 용적에 근거한다. 저혈량성 저나트륨혈증에서는 정맥 생리식염수 또는 Na와 물의 경구 섭취로 용적을 보충한다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "36.6", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 7절에 있다.<\/p><\/div><\/div>"}, {"id": "36.7", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-4\"><span class=\"rid\">Box 1.4<\/span><p>심부전·간질환 비대상과 신증후군에 의한 고혈량성 저나트륨혈증은 세포외액은 증가했으나 혈관내 용적이 감소하여 부적절한 항이뇨호르몬(ADH) 분비를 자극한다. 따라서 진행된 간질환이나 심질환을 제외하면 수분 제한(FR)이 1차 치료이다. 2차 선택은 루프이뇨제이다. 여기서 V2 수용체 길항제 tolvaptan은 확립된 선택 약물이며 루프이뇨제와 동시에 쓰지 않으면 과교정 위험이 거의 없다. 진행된 간질환에서는 알부민 사용이 정당화된다. 고혈량성 저나트륨혈증을 동반한 심부전 환자는 경구 urea로 성공적으로 치료할 수 있다. 최후의 치료는 SGLT2 억제제이다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "36.8", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 22절에 있다.<\/p><\/div><\/div>"}, {"id": "36.9", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec has-exp\" data-rid=\"1-5\"><span class=\"rid\">Box 1.5<\/span><p>경도–중등도 정상혈량성 저나트륨혈증의 가장 흔한 원인은 SIADH이다. 치료는 먼저 원인 치료여야 하며 SIADH로 진단되면 달라진다. 유럽과 미국 지침에 따르면 효능이 높지는 않지만 FR이 1차 선택이며, ‘갈증이 나거나 식사할 때만 마시라’는 조언이 유용할 수 있다. FR 시작 전 자유수 배설 능력이 있는 보존된 신기능을 고려해야 한다. 근거는 부족하지만 루프이뇨제가 2차 치료이다. Vaptan은 근거 기반 선택 약물로 간주된다. Urea 보충은 효능과 안전성에 대한 근거가 없다. SGLT2 억제제는 위약 대비 효과적인 치료로 고려될 수 있다.<\/p><span class=\"lv l2\" title=\"Box 1 “In a nutshell”: 저자가 제시한 핵심 요약. 이 종설은 근거 등급을 매기지 않았다\">Box 1 요점<span class=\"lv-ic\" aria-hidden=\"true\"><\/span><\/span><\/div><\/div><\/div>"}, {"id": "36.10", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p class=\"exp-ref\">↳ 이 권고의 본문 설명은 9절에 있다.<\/p><\/div><\/div>"}, {"id": "36.11", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><h4>Box 2. 치료 개별화 전략<\/h4><\/div><\/div>"}, {"id": "36.12", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec\"><span class=\"rid\">Box 2.1<\/span><p>저나트륨혈증의 적절한 진단이 치료에 필수적이다. 대개 중증 저나트륨혈증, 즉 심하고 급성으로 발생한 증상성 저나트륨혈증(sNa &lt;125)은 즉시 치료해야 한다. 그 후 추가 원인 치료와 예후를 위해 긴장도 측정과 용적 상태 평가를 고려해야 한다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<\/span><\/div><\/div><\/div>"}, {"id": "36.13", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec\"><span class=\"rid\">Box 2.2<\/span><p>중증 저나트륨혈증은 목표 sNa 상승에 도달할 때까지 3% 고장성 식염수(HSS) 100–150 mL 또는 2–4 mL/kg을 20–40분에 걸쳐 정맥 볼루스로 반복 투여하여 긴급히 치료한다. 대안으로 0.5–1 mL/kg/h로 지속 주입할 수 있다. 두 접근의 비교는 아직 논쟁 중이다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<\/span><\/div><\/div><\/div>"}, {"id": "36.14", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec\"><span class=\"rid\">Box 2.3<\/span><p>경도–중등도 저혈량성 저나트륨혈증은 정맥 생리식염수(NaCl 0.9%) 23–30 mL/kg/일, 또는 가능하면 식사와 수분과 함께 Na 9 g(NaCl 0.9% 1 L에 해당)의 경구 섭취로 적절히 용적을 보충해야 한다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<\/span><\/div><\/div><\/div>"}, {"id": "36.15", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec\"><span class=\"rid\">Box 2.4<\/span><p>고혈량성 저나트륨혈증에서는 이뇨제(주로 thiazide) 과량이나 위장관 출혈이 원인이어서 수액 보충을 고려해야 하는 경우가 아니라면 FR이 1차 치료이다. 수분 섭취와 소변량을 주의 깊게 감시해야 한다. 2차 선택은 ADH 매개 수분 재흡수를 약화시키는 루프이뇨제로 20–40 mg을 8–12시간마다 투여하며, 작용을 높이는 권장 소금 섭취는 하루 NaCl 3–5 g이다. Tolvaptan은 고혈량성 저나트륨혈증, 특히 심부전 환자에서 선택 치료이다. 초기 용량은 15 mg으로 sNa가 서서히 상승하며, 루프이뇨제와 동시에 쓰지 않으면 과교정 위험과 Na 감시 필요가 없다. 불응성 저나트륨혈증에서 tolvaptan 사용은 승인되어 있다. 진행된 간질환에서 알부민은 교질삼투압과 혈관내 용적을 높여 ADH 자극을 줄이는 보조 치료로 정당화된다. Urea는 아마도 근위세관에 대한 삼투 효과를 통해 자유수 배설을 도우므로 심부전 환자에서 15–60 g/일로 적절하다. SGLT2 억제제는 확고한 근거는 아직 없지만 만성 심부전 환자에서 최후의 치료 선택지로 도움이 될 수 있다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<\/span><\/div><\/div><\/div>"}, {"id": "36.16", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><div class=\"rec\"><span class=\"rid\">Box 2.5<\/span><p>경도–중등도 정상혈량성 저나트륨혈증에서는 SIADH 치료를 시작하기 전에 원인을 배제해야 한다. 주요 지침이 1차 치료로 권고하지만 FR의 효능은 의문스럽다. 반면 갈증이 나거나 식사할 때만 마시라는 상담이 효과적일 수 있다. FR에 의한 교정은 24–48시간마다 1–2 mmol/L로 매우 느리며 며칠 동안만 지속된다. 또한 FR 시작의 전제조건은 자유수 배설 능력이 있는 보존된 신기능이며, 이는 고령자에서 흔히 감소되어 있다. 무작위 연구는 없지만 루프이뇨제가 2차 선택으로 간주된다. Vaptan은 약 48시간 내 Na 정상화에 대해 현재 최선의 근거를 가진 확실히 효과적인 약물이다. 초기 용량은 7.5 mg이며 6시간에 Na가 &gt;5 mmol/L 상승하면 과교정 치료를 위해 혈액·소변 지표 감시가 필요하다. 24시간에 sNa 교정이 ≤8 mmol/L이면 15 mg으로 두 배로 늘리고 48시간 후 같은 절차를 따른다. 과교정 시 상승이 5 mmol/L까지면 desmopressin 2 μg을 피하 투여하고, 6–8 mmol/L이면 5% 포도당을 2–3 mL/kg/h로 2–3시간 추가한다. Urea의 단독 또는 vaptan 병용 효능과 안전성에 대한 근거는 없다. 초기 용량은 15 g이며 Na가 과교정되면 생략하고, 3일째 교정이 불충분하면 두 배로 늘린다. SGLT2 억제제는 25 mg/일로 효과적인 치료이며, 특히 Na와 칼륨이 풍부한 식사를 하는 환자에서 그렇다.<\/p><span class=\"lv l1\" title=\"Box 2 “Strategies on how to personalize the treatment”: 저자가 제시한 치료 개별화 전략. 근거 등급 없음\">Box 2 전략<\/span><\/div><\/div><\/div>"}]}, {"i": 37, "ko": "새로운 발전과 예후", "en": "본문", "items": [{"id": "37.0", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>vaptan과 SGLT2 억제제 몇몇 시험 외에 개발 중인 약물은 많지 않다. 현재 urea와 tolvaptan이 SIADH의 가장 효과적인 2차 치료로 간주된다. 향후 FR ± urea, FR 대 tolvaptan, FR 후 2차 선택지(urea, tolvaptan, SGLT2 억제제) 비교 RCT가 필요하며, 세 약물 모두 과교정 위험이 있으므로(tolvaptan이 가장 높음) 직접 비교가 필요하다.<\/p><\/div><\/div>"}, {"id": "37.1", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><h5>Urea<\/h5><\/div><\/div>"}, {"id": "37.2", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>유럽·미국 지침 모두 FR 실패 시 RCT 근거는 없지만 urea를 효과적인 2차 선택지로 권고한다. 15 g urea는 250 mOsm의 신장 용질 부하를 주는 반면 NaCl 1 g 정제는 34 mOsm이다. 쓴맛으로 내약성이 낮아 오렌지주스나 구연산으로 약간 개선되며, 맛을 개선한 새 제형이 있다. 용량은 0.25–0.5 g/kg/일(15–30 g/일)이며 소변 삼투압이 높으면 대개 &gt;30 g/일로 늘린다. 혈청 urea 일시 상승은 신기능 악화로 간주해서는 안 된다. 가장 저렴한 약물이다(30 g당 &lt;3달러). 만성 SIADH 12명에서 vaptan 후 urea 15–30 g/일을 순차 투여한 소규모 연구에서 두 약 모두 반응이 좋았다(평균 sNa 135 mmol/L). 과교정 위험이 작고, 노쇠, 장기 치료 필요, 재입원 예방, tolvaptan의 30일 제한과 간기능 장애 금기를 고려하면 현재 urea가 선호되는 2차 치료일 수 있다.<\/p><\/div><\/div>"}, {"id": "37.3", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><h5>Tolvaptan<\/h5><\/div><\/div>"}, {"id": "37.4", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>FR 불응 입원 SIADH 환자에서 2차 치료, 그리고 초기 치료로서 tolvaptan의 효능과 안전성은 진행 중인 RCT(ACTRN12619001683123)가 답할 것이다.<\/p><\/div><\/div>"}, {"id": "37.5", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><h5>SGLT2 억제제<\/h5><\/div><\/div>"}, {"id": "37.6", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>입원 SIADH 87명 RCT에서 표준 FR에 empagliflozin 25 mg/일을 추가하면 4일 후 Na 상승이 위약보다 컸다(10 대 7 mmol/L). 심한 저나트륨혈증(&lt;125)과 기저 삼투압이 낮을수록 유리했다. 외래 만성 SIADH 14명의 4주 교차 RCT에서 sNa가 131에서 134 mmol/L로 상승했고 위약은 변화가 없었다. 진행 중인 시험(NCT04447911)이 확인할 것이다.<\/p><\/div><\/div>"}, {"id": "37.7", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><h5>결과와 예후<\/h5><\/div><\/div>"}, {"id": "37.8", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>전문가 치료를 받은 18명은 역사적 대조군 23명보다 Na 상승이 빠르고 재원 기간이 짧았으며, 다른 단일기관 연구에서 &lt;120 mmol/L 환자의 전문가 치료는 사망 위험을 91% 줄였다. 교정이 사망과 재입원을 줄이는지는 진행 중인 다기관 RCT가 확인할 것이다. 예후는 중증도와 원인에 따라 다르며 급성 중증, 특히 고령에서 불량하다.<\/p><\/div><\/div>"}, {"id": "37.9", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><h5>결론<\/h5><\/div><\/div>"}, {"id": "37.10", "k": "blk", "html": "<div class=\"gx\"><div class=\"d-body\"><p>3% NaCl 100 mL 볼루스 또는 지속 주입의 교정 속도는 증상의 중증도와 지속에 따르며 자주 감시해야 하고, 빠른 간헐 투여가 선호된다. SIADH 환자의 거의 절반은 1차 FR에 반응하지 않는다. 경도·무증상은 적절한 용질(소금과 단백) 섭취와 초기 FR로 치료한다. 지침에 따라 검사실 참고범위로의 빠른 정상화보다 점진적 교정과 임상 평가가 바람직하다.<\/p><\/div><\/div>"}]}], "gloss": [["ADH", "Antidiuretic hormone", "항이뇨호르몬"], ["CHF", "Congestive heart failure", "울혈성 심부전"], ["CKD", "Chronic kidney disease", "만성콩팥병"], ["CYP3A4", "", "Cytochrome P450 3A4"], ["ECF", "Extracellular fluid", "세포외액"], ["eGFR / GFR", "(Estimated) glomerular filtration rate", "(추정)사구체여과율"], ["FR", "Fluid restriction", "수분 제한"], ["HF", "Heart failure", "심부전"], ["HSS", "Hypertonic saline solution", "고장성 식염수"], ["ICU", "Intensive care unit", "중환자실"], ["IV / SC", "Intravenous / subcutaneous", "정맥 / 피하"], ["NS", "Nephrotic syndrome", "신증후군"], ["ODS", "Osmotic demyelination syndrome", "삼투성 탈수초 증후군"], ["RCT", "Randomized controlled trial", "무작위 대조시험"], ["RIB / SCI", "Rapid intermittent bolus / slow continuous infusion", "빠른 간헐 볼루스 / 느린 지속 주입"], ["SGLT2(i)", "Sodium–glucose cotransporter 2 (inhibitor)", "나트륨-포도당 공동수송체 2 (억제제)"], ["SIADH", "Syndrome of inappropriate antidiuretic hormone secretion", "항이뇨호르몬 부적절 분비 증후군"], ["sNa / uNa", "Serum / urinary sodium", "혈청 / 소변 나트륨"], ["uOsm", "Urine osmolality", "소변 삼투압"]]};
+(function(){
+const $=s=>document.querySelector(s), main=$('#main'), toc=$('#toc');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let h='<div class="intro"><p><b>저나트륨혈증 치료 표준 2024</b> 순서도형 도구의 각 상자(패널) 내용을 빠짐없이 문서 형태로 옮겼다. 왼쪽 목차의 묶음은 원래 도구의 순서도 탭 순서를 따랐고, 순서도에 없는 패널(전체 권고·표·본문·참고)은 마지막 묶음에 넣었다.</p><p style="font-size:12.5px;color:var(--mut)">Hyponatraemia—treatment standard 2024, Spasovski G. Nephrol Dial Transplant 2024;39:1583–1592 · This tool is not officially endorsed by the ERA or the author</p></div>';
+let t='', gi=0;
+D.secs.forEach(s=>{
+  while(gi<D.groups.length && D.groups[gi][0]===s.i){ t+='<div class="g">'+D.groups[gi][1]+'</div>'; gi++; }
+  const nn=0;
+  t+=`<a href="#s${s.i}" data-s="${s.i}"><span class="no">${s.i+1}</span><span>${s.ko}</span>${nn?`<span class="nb">●${nn}</span>`:''}</a>`;
+  h+=`<section class="sec" id="s${s.i}"><h2><span class="no">${s.i+1}.</span><span class="tko">${s.ko}</span><span class="ten">${s.en}</span></h2>`;
+  s.items.forEach(x=>{ h+=`<div class="it blk" data-id="${x.id}">${x.html}</div>`; });
+  h+='</section>';
+});
+h+='<div class="foot">진료 참고용이며 원문 지침이 우선한다.</div>';
+main.innerHTML=h; toc.innerHTML=t;
+// store plain text for search
+const items=[...main.querySelectorAll('.it,.it-row')];
+items.forEach(e=>{e._t=e.textContent.toLowerCase();});
+const total=D.secs.reduce((a,s)=>a+s.items.length,0);
+const ab=$('#ab'), abl=$('#abl');
+function abShow(){ const q=ab.value.trim().toLowerCase();
+  const m=D.gloss.filter(g=>!q||g.join(' ').toLowerCase().includes(q));
+  abl.innerHTML=m.length?m.map(g=>`<div><b>${hl(esc(g[0]),q)}</b><span>${hl(g[2],q)}<span class="e">${hl(esc(g[1]),q)}</span></span></div>`).join(''):'<div class="none">일치하는 약어가 없다</div>';
+  abl.classList.add('on'); }
+ab.addEventListener('input',abShow); ab.addEventListener('focus',abShow);
+document.addEventListener('click',e=>{if(!e.target.closest('.abw'))abl.classList.remove('on');});
+ab.addEventListener('keydown',e=>{if(e.key==='Escape'){abl.classList.remove('on');ab.blur();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){toc.classList.remove('on');}});
+// mode
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}};
+function setMode(m){document.body.classList.remove('m-both','m-ko','m-en');document.body.classList.add('m-'+m);
+  document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));LS('g-hyponatremia-mode',m);}
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+
+$('#prt').onclick=()=>{ if($('#q').value){ $('#q').value=''; refresh(); } window.print(); };
+$('#tocbtn').onclick=e=>{e.stopPropagation();toc.classList.toggle('on');};
+toc.addEventListener('click',e=>{if(e.target.closest('a'))toc.classList.remove('on');});
+document.addEventListener('click',e=>{if(toc.classList.contains('on')&&!e.target.closest('#toc'))toc.classList.remove('on');});
+// search
+function hl(html,q){ if(!q||!html) return html;
+  const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+  return html.split(/(<[^>]+>)/).map(p=>p.startsWith('<')?p:p.replace(re,'<mark>$1</mark>')).join(''); }
+let tm;
+$('#q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(refresh,120);});
+function refresh(){
+  const q=$('#q').value.trim().toLowerCase(), on=false;
+  let shown=0;
+  items.forEach(e=>{
+    const hit=!q||e._t.includes(q);
+    e.classList.toggle('miss',!hit);
+    const ko=e.querySelector('.ko'), en=e.querySelector('.en');
+    if(false) ko.innerHTML=hit&&q?hl(e._k,q):e._k;
+    if(false) en.innerHTML=hit&&q?hl(e._e,q):e._e;
+    if(hit&&(!on||e.classList.contains('new')||e.classList.contains('pt'))&&!e.classList.contains('h')) shown++;
+  });
+  document.querySelectorAll('section.sec').forEach(s=>{
+    const titleHit=q&&s.querySelector('h2').textContent.toLowerCase().includes(q);
+    if(titleHit) s.querySelectorAll('.miss').forEach(e=>e.classList.remove('miss'));
+    const vis=[...s.querySelectorAll('.it,.it-row')].some(e=>!e.classList.contains('miss')&&(!on||e.classList.contains('new')||e.classList.contains('pt')));
+    s.classList.toggle('hide',!vis);
+    toc.querySelector(`a[data-s="${s.id.slice(1)}"]`).classList.toggle('hide',!vis);
+  });
+  $('#cnt').textContent=q?`${shown}개 항목`:`${D.secs.length}개 절 · ${total}개 항목`;
+}
+refresh();
+})();
+</script>
+</body>
+</html>
